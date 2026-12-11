@@ -1,0 +1,69 @@
+LISTENING AUDIO SCRIPT
+
+Optional: record or generate one mp3 per line below and name it exactly like the ID (for example A1-S01.mp3).
+Put the files in this folder (audio/). If a file is missing, the app uses the browser voice instead.
+Tip: read A1 slowly and clearly, B2 at a natural speed.
+
+==== A1 ====
+A1-S01 | My birthday is on the fifth of May.
+A1-S02 | The shop opens at nine o’clock.
+A1-S03 | I have two brothers and one sister.
+A1-S04 | She is wearing a red dress and black shoes.
+A1-S05 | The cat is under the table.
+A1-S06 | My phone number is seven, four, one, eight, two.
+A1-S07 | It is cold and rainy today.
+A1-S08 | He plays football every Saturday.
+A1-S09 | We are having pasta for dinner.
+A1-S10 | My mother works in a hospital.
+A1-G1 | My name is Tina. I am eleven years old. I live in a small town. I have a dog. His name is Max.
+A1-G2 | On Saturday I get up at nine. I eat bread and drink milk. Then I go to the park with my friends.
+A1-T1 | Hello, I’m Ben. I’m twelve and I live in a big house with my parents. My room is next to the kitchen. I have a blue bike and a small dog called Spot. After school I play with Spot in the garden. At six o’clock we have dinner.
+A1-T2 | Today is Sunday. Anna and her mum go to the market. They buy apples, bread and cheese. The apples are red and very cheap. Then they have an ice cream in the park. Anna chooses chocolate. She is very happy.
+
+==== A2 ====
+A2-S01 | The train to Manchester leaves from platform four at ten past nine.
+A2-S02 | I’d like a cheese sandwich and a large orange juice, please.
+A2-S03 | Could you tell me how to get to the post office?
+A2-S04 | I’ve lost my wallet, so I’m going to the police station.
+A2-S05 | The film starts at half past seven, but we should arrive early.
+A2-S06 | My sister is taller than me, but I am older.
+A2-S07 | Because of the rain, the match has been cancelled.
+A2-S08 | I usually go to work by bus, but today I’m walking.
+A2-S09 | You mustn’t use your phone during the exam.
+A2-S10 | We’re going to have a picnic by the lake if the weather is nice.
+A2-G1 | Last weekend I visited my grandparents in the countryside. We went for a long walk and picked some mushrooms. In the evening, my grandmother cooked a delicious soup.
+A2-G2 | The flight to Madrid was delayed by two hours. We waited at the airport and read magazines. At last, the plane took off.
+A2-T1 | Good morning, how can I help you? I’m looking for a jacket for my brother. He’s tall and thin, and he likes dark colours. We have this black one for sixty euros, or a blue one for forty-five. The blue one looks nice. Can I try it on? Of course. The changing rooms are at the back.
+A2-T2 | Hi Sam, it’s Julia. I’m calling about Saturday. The party starts at eight, not seven, because Tom has to work late. Could you bring some drinks? I’ll make the food. Also, don’t forget your swimming costume, because we’re using the pool! Call me back if you can’t come. Bye!
+
+==== B1 ====
+B1-S01 | If the weather stays bad, the outdoor concert will be moved to the main hall.
+B1-S02 | By the time we arrived, the film had already started.
+B1-S03 | Despite the heavy traffic, we managed to get to the airport on time.
+B1-S04 | I’ve been learning the guitar for six months, and I’m finally able to play a whole song.
+B1-S05 | The manager asked me whether I could start the following Monday.
+B1-S06 | Unless you book in advance, you won’t get a table on Friday night.
+B1-S07 | My flat is much smaller than my parents’ house, but it’s closer to my work.
+B1-S08 | She told me she’d been working there since January.
+B1-S09 | I would have called you earlier, but my battery died.
+B1-S10 | The tickets, which cost twenty-five euros each, sold out in less than an hour.
+B1-G1 | Scientists have recently discovered that sleeping for eight hours can improve your memory. They studied a group of students for three months. The students who slept well got much better results in their exams.
+B1-G2 | The new museum will open next spring in the old factory. It will have a café, a gift shop and a large garden for visitors.
+B1-T1 | Last year I decided to change my life completely. I quit my office job and opened a small bakery in my village. At first, I worked fourteen hours a day and earned almost nothing. But people started to talk about my bread, and soon there was a queue outside every morning. Now I employ three people. It was the hardest decision I’ve ever made, but I have no regrets.
+B1-T2 | Attention, passengers on the eighteen forty train to Edinburgh. Due to a signal failure near York, this train will be delayed by approximately forty minutes. We apologise for the inconvenience. Passengers who wish to continue their journey by bus can collect a free ticket from the information desk. Refreshments are available at the café on platform two.
+
+==== B2 ====
+B2-S01 | Had I known about the delay, I would have taken a different route.
+B2-S02 | The report, which was published yesterday, has been widely criticised for ignoring the effects on small businesses.
+B2-S03 | She’s not exactly thrilled about moving abroad, but she realises it’s a great opportunity.
+B2-S04 | Not only did they lose the match, they also had two players injured.
+B2-S05 | I’m afraid the manager is tied up in a meeting. Would you like to leave a message?
+B2-S06 | Prices are expected to rise sharply over the coming months owing to supply shortages.
+B2-S07 | He was supposed to be here by now; he must have got stuck in traffic.
+B2-S08 | Contrary to what most people believe, the experiment was a complete success.
+B2-S09 | The proposal was turned down, mainly because it was far too expensive.
+B2-S10 | I’d rather you didn’t mention it to anyone until the announcement is official.
+B2-G1 | The economy has grown more slowly than experts predicted. Unemployment has fallen, but wages remain low. Many families say they are struggling to pay their bills.
+B2-G2 | Climate change is one of the greatest challenges of our time. Governments must reduce emissions and invest in renewable energy. Otherwise, sea levels will continue to rise.
+B2-T1 | When I first visited Tokyo, I was overwhelmed by the crowds, the noise and the sheer size of the place. Yet within a week I had come to appreciate the extraordinary politeness of the people and the efficiency of the trains, which run to the second. What struck me most, however, was the silence on the metro: hundreds of people, and not a single phone call. I returned home determined to learn Japanese, although I’m still at the very beginning.
+B2-T2 | The mayor has announced a controversial plan to ban cars from the city centre by twenty thirty. Supporters claim it will cut pollution and make streets safer, while critics fear that shops will lose customers and elderly residents will struggle to get around. The council says it will expand the tram network and provide free shuttle buses before the ban begins. A public consultation will run until the end of March, after which the final decision will be made.

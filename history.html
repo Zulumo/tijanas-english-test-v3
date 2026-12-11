@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test History – Grade English</title>
+<meta name="description" content="Test History">
+<link rel="canonical" href="https://gradeenglish.com/history">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>body{margin:0;background:#f5f1fa;color:#2a1f3d;font:500 17px/1.5 Nunito,system-ui,sans-serif}@media (prefers-color-scheme:dark){body{background:#1b1424;color:#f1eaf9}}</style>
+<script src="/site.js" defer></script>
+</head>
+<body>
+<div class="sh" role="banner"><div class="sh-in"><div class="sh-logo" aria-hidden="true"></div><nav class="sh-nav" aria-label="Main"><a href="/">Home</a><a href="/tests">Tests</a><a href="/about" aria-current="page">About Us</a><a href="/contact">Contact Us</a></nav><div class="sh-auth" id="sh-auth" hidden></div></div></div>
+<main class="pg">
+<h1>Test History</h1><div class="pf" id="hc" hidden><div id="hl">Loading…</div></div>
+<p><a class="btn" href="/tests">Take a test</a></p>
+</main>
+<footer class="sf"><div class="sf-in"><div><h2>About</h2><a href="/about">About Us</a><a href="/contact">Contact Us</a></div><div><h2>Legal</h2><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/disclaimer">Disclaimer</a><a href="/cookies">Cookie Policy</a></div></div><div class="sf-copy">© Grade English</div><div id="ad-slot-footer" hidden></div></footer>
+<script>addEventListener("DOMContentLoaded",async()=>{await GE.ready;if(!GE.me.user){location.replace("/");return}
+const box=document.getElementById("hc"),hl=document.getElementById("hl");box.hidden=false;
+const nm=t=>typeof t==="number"?(t<10?"Test "+(t+1):t==10?"Listening test":"Speaking test"):String(t);
+try{const r=await fetch("/api",{credentials:"same-origin"});if(!r.ok)throw 0;const d=await r.json(),H=d.history||[];hl.replaceChildren();
+if(!H.length){hl.textContent="No tests yet. Take your first test!";return}
+H.forEach(e=>{const row=document.createElement("div");row.className="hrow";const a=document.createElement("b");a.textContent=e.level+" · "+nm(e.test);
+const b=document.createElement("span");b.textContent=e.score+" / "+e.total+" ("+Math.round(e.score/e.total*100)+"%) · "+new Date(e.ts).toLocaleDateString();row.append(a,b);hl.append(row)})}
+catch(e){hl.textContent="Couldn’t load your history. Please try again."}});</script>
+</body>
+</html>

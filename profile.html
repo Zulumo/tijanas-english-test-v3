@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profile – Grade English</title>
+<meta name="description" content="Profile">
+<link rel="canonical" href="https://gradeenglish.com/profile">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>body{margin:0;background:#f5f1fa;color:#2a1f3d;font:500 17px/1.5 Nunito,system-ui,sans-serif}@media (prefers-color-scheme:dark){body{background:#1b1424;color:#f1eaf9}}</style>
+<script src="/site.js" defer></script>
+</head>
+<body>
+<div class="sh" role="banner"><div class="sh-in"><div class="sh-logo" aria-hidden="true"></div><nav class="sh-nav" aria-label="Main"><a href="/">Home</a><a href="/tests">Tests</a><a href="/about" aria-current="page">About Us</a><a href="/contact">Contact Us</a></nav><div class="sh-auth" id="sh-auth" hidden></div></div></div>
+<main class="pg">
+<h1>Profile</h1><div id="pc" hidden>
+<div class="pf"><h2>Account</h2><div>Username: <strong id="pu"></strong></div><div>Email: <strong id="pe"></strong></div></div>
+<form class="pf" id="pwf" novalidate><h2>Change password</h2>
+<label>Current password<input type="password" name="cur" autocomplete="current-password" maxlength="128"></label>
+<label>New password (min. 8 characters)<input type="password" name="nw" autocomplete="new-password" maxlength="128"></label>
+<label>Confirm new password<input type="password" name="cf" autocomplete="new-password" maxlength="128"></label>
+<div class="pf-msg" id="pm" role="status"></div><button class="pf-go" type="submit">Change password</button></form>
+<div class="pf"><h2>Log out</h2><button class="pf-go pf-out" id="lo" type="button">Log Out</button></div></div>
+</main>
+<footer class="sf"><div class="sf-in"><div><h2>About</h2><a href="/about">About Us</a><a href="/contact">Contact Us</a></div><div><h2>Legal</h2><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/disclaimer">Disclaimer</a><a href="/cookies">Cookie Policy</a></div></div><div class="sf-copy">© Grade English</div><div id="ad-slot-footer" hidden></div></footer>
+<script>addEventListener("DOMContentLoaded",async()=>{await GE.ready;const u=GE.me.user;if(!u){location.replace("/");return}
+document.getElementById("pu").textContent=u.username;document.getElementById("pe").textContent=u.email;document.getElementById("pc").hidden=false;
+const m=document.getElementById("pm");
+document.getElementById("pwf").onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button");m.style.color="#d64545";m.textContent="";
+if(f.nw.value.length<8){m.textContent="New password must be at least 8 characters.";return}
+if(f.nw.value!==f.cf.value){m.textContent="The new passwords don’t match.";return}
+b.disabled=true;const r=await GE.post("/auth/password",{current:f.cur.value,password:f.nw.value});b.disabled=false;
+if(r.ok){m.style.color="#1f9d55";m.textContent="Password changed.";f.reset()}else m.textContent=r.s===429?"Too many attempts. Try again later.":r.d.msg||"Something went wrong.";};
+document.getElementById("lo").onclick=async()=>{await GE.post("/auth/logout");location.href="/"}});</script>
+</body>
+</html>

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tijana’s English Test</title>
+<meta name="description" content="Free English tests with grammar, listening and speaking practice, levels A1 to B2.">
+<link rel="canonical" href="https://gradeenglish.com/tests">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#f5f1fa;--card:#fff;--ink:#2a1f3d;--muted:#6f6385;--accent:#5b2d8e;--accent-ink:#fff;--line:#ddd3ec;--ok:#1f9d55;--okbg:#dff5e8;--bad:#d64545;--badbg:#fde4e4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1b1424;--card:#271c35;--ink:#f1eaf9;--muted:#b4a6c9;--accent:#b794ee;--accent-ink:#1b1424;--line:#43345a;--ok:#4cd68a;--okbg:#17382a;--bad:#ff7b7b;--badbg:#411f24}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1b1424;--card:#271c35;--ink:#f1eaf9;--muted:#b4a6c9;--accent:#b794ee;--accent-ink:#1b1424;--line:#43345a;--ok:#4cd68a;--okbg:#17382a;--bad:#ff7b7b;--badbg:#411f24}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+h1{font:800 26px/1.15 Fraunces,Georgia,serif;margin:0;color:var(--accent)}
+button{font:inherit;cursor:pointer}
+.ghost{background:none;border:1.5px solid var(--line);color:var(--muted);border-radius:10px;padding:6px 12px;font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin:6px 0 14px;font-weight:700}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.type{color:var(--muted);font-size:14px;font-weight:700;margin-bottom:6px}
+.passage{background:var(--bg);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:16px}
+.q{font:600 21px/1.35 Fraunces,Georgia,serif;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--bg)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.opt.bad{border-color:var(--bad);background:var(--badbg);color:var(--ink)}
+input[type=text]{width:100%;font:inherit;font-weight:700;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=text]:focus,.opt:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input.ok{border-color:var(--ok);background:var(--okbg)}input.bad{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:800}
+.fb.ok{background:var(--okbg);color:var(--ok);border:2px solid var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--bad);border:2px solid var(--bad)}
+.fb span{color:var(--ink);font-weight:700}
+.main{width:100%;margin-top:16px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:14px;font-weight:800;font-size:18px}
+.main.stick{position:sticky;bottom:12px}
+.main:disabled{opacity:.4;cursor:not-allowed}
+.score{text-align:center}
+.big{font:800 64px/1 Fraunces,Georgia,serif;color:var(--accent);margin:8px 0}
+.review{text-align:left;margin-top:16px;max-height:260px;overflow-y:auto;border-top:1.5px solid var(--line);padding-top:10px;font-size:15px}
+.review div{padding:5px 0;border-bottom:1px solid var(--line)}
+.review b.ok{color:var(--ok)}.review b.bad{color:var(--bad)}
+.modal{position:fixed;inset:0;background:rgba(20,10,30,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.on{display:flex}
+.box{background:var(--card);border-radius:16px;padding:22px;max-width:340px;width:100%;text-align:center}
+.box p{margin:0 0 16px;font-weight:700}
+.row{display:flex;gap:10px}.row button{flex:1;padding:12px;border-radius:12px;font-weight:800;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.row .yes{background:var(--bad);border-color:var(--bad);color:#fff}
+.hb{display:flex;gap:8px}
+.lvl,.tbtn{font-size:19px}.lvl small,.tbtn small{display:block;color:var(--muted);font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .opt{margin:0}
+.main.alt{background:none;color:var(--accent);border:2px solid var(--accent)}
+.type{text-transform:none}
+.note{color:var(--muted);font-size:14px;margin:12px 0 0;font-weight:600}
+.advice{background:var(--bg);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin:14px 0;font-size:16px;text-align:left}
+.review div b.ok,.review div b.bad{font-weight:800}
+.hbtn small{display:block;color:var(--muted);font-size:14px;font-weight:600}
+#card>.ghost{margin-top:8px}
+.cloze{line-height:2.4;font-size:18px;margin-bottom:6px}
+.cz{display:inline-block;width:120px;padding:4px 8px;margin:0 4px;font:inherit;font-size:16px;font-weight:700;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);vertical-align:baseline}
+.cz:focus{outline:3px solid var(--accent);outline-offset:1px}
+.cz.ok{border-color:var(--ok);background:var(--okbg)}.cz.bad{border-color:var(--bad);background:var(--badbg)}
+.gn{display:inline-block;min-width:18px;height:18px;line-height:18px;text-align:center;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:800;margin-left:4px;vertical-align:super}
+.fb.part{background:var(--bg);color:var(--ink);border:2px solid var(--bad)}
+.fb.part b{color:var(--bad)}
+.aud{display:flex;gap:8px;margin:0 0 10px}.aud button{flex:1;padding:12px;border-radius:12px;font-weight:800;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+.aud button.ghost2{background:none;color:var(--accent)}.aud button.rec{background:var(--bad);border-color:var(--bad);color:#fff}
+.vs{margin:0 0 12px;font-size:15px}.vs summary{cursor:pointer;color:var(--muted);font-weight:700}.vs select{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+textarea#sp{width:100%;font:inherit;font-weight:700;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.read{font-size:19px;line-height:1.7;margin:10px 0 0}.w-ok{color:var(--ok);font-weight:800}.w-bad{color:var(--bad);font-weight:800;text-decoration:underline}
+.tbtn.sp{grid-column:1/-1}
+</style>
+<script src="/site.js" defer></script>
+</head>
+<body>
+<div class="sh" role="banner"><div class="sh-in"><div class="sh-logo" aria-hidden="true"></div><nav class="sh-nav" aria-label="Main"><a href="/">Home</a><a href="/tests" aria-current="page">Tests</a><a href="/about">About Us</a><a href="/contact">Contact Us</a></nav><div class="sh-auth" id="sh-auth" hidden></div></div></div>
+<div class="wrap">
+  <header><h1>Tijana’s English Test</h1><div class="hb"><button class="ghost" id="menu" hidden>Menu</button><button class="ghost" id="rs" hidden>Restart</button></div></header>
+  <div id="prog" style="display:none"><div class="bar"><i id="pb"></i></div><div class="meta"><span id="cnt"></span><span id="sc"></span></div></div>
+  <div class="card" id="card"></div>
+</div>
+<footer class="sf"><div class="sf-in"><div><h2>About</h2><a href="/about">About Us</a><a href="/contact">Contact Us</a></div><div><h2>Legal</h2><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/disclaimer">Disclaimer</a><a href="/cookies">Cookie Policy</a></div></div><div class="sf-copy">© Grade English</div><div id="ad-slot-footer" hidden></div></footer>
+<div class="modal" id="md"><div class="box"><p id="mt"></p><div class="row"><button id="no">Cancel</button><button class="yes" id="yes">Yes</button></div></div></div>
+<script>const rng=s=>{let a=s>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const shuf=(a,r=Math.random)=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const pick=(a,r)=>a[Math.floor(r()*a.length)];
+const cap=s=>s[0].toUpperCase()+s.slice(1),lf=s=>/^I\b/.test(s)?s:s[0].toLowerCase()+s.slice(1),sp=s=>s.split(";");
+const S=sp("I|I|am|was|have|0;You|you|are|were|have|0;He|he|is|was|has|1;She|she|is|was|has|1;We|we|are|were|have|0;They|they|are|were|have|0;My sister|my sister|is|was|has|1;My parents|my parents|are|were|have|0;Tom|Tom|is|was|has|1;The children|the children|are|were|have|0;Anna and Ben|Anna and Ben|are|were|have|0;The teacher|the teacher|is|was|has|1;My brother|my brother|is|was|has|1;Mia|Mia|is|was|has|1").map(x=>{const a=x.split("|");return{t:a[0],m:a[1],be:a[2],was:a[3],has:a[4],f:+a[5]}});
+const V=sp("go|went|gone|going|goes|to the market;eat|ate|eaten|eating|eats|a sandwich;see|saw|seen|seeing|sees|a good film;buy|bought|bought|buying|buys|a new jacket;write|wrote|written|writing|writes|a long letter;take|took|taken|taking|takes|a photo;drink|drank|drunk|drinking|drinks|orange juice;give|gave|given|giving|gives|a present;make|made|made|making|makes|a cake;read|read|read|reading|reads|a magazine;play|played|played|playing|plays|the guitar;watch|watched|watched|watching|watches|a cartoon;study|studied|studied|studying|studies|French;cook|cooked|cooked|cooking|cooks|dinner;visit|visited|visited|visiting|visits|a museum;clean|cleaned|cleaned|cleaning|cleans|the kitchen;open|opened|opened|opening|opens|the window;help|helped|helped|helping|helps|a friend;walk|walked|walked|walking|walks|to school;call|called|called|calling|calls|a taxi;wait|waited|waited|waiting|waits|for the bus;work|worked|worked|working|works|in a bank;live|lived|lived|living|lives|in Rome;sing|sang|sung|singing|sings|a song;drive|drove|driven|driving|drives|a red car;bring|brought|brought|bringing|brings|a red rose;find|found|found|finding|finds|a wallet;lose|lost|lost|losing|loses|a key;break|broke|broken|breaking|breaks|a glass;send|sent|sent|sending|sends|an email;pay|paid|paid|paying|pays|the bill;meet|met|met|meeting|meets|an old friend;paint|painted|painted|painting|paints|the fence;wash|washed|washed|washing|washes|the car;carry|carried|carried|carrying|carries|a heavy box;build|built|built|building|builds|a small house;speak|spoke|spoken|speaking|speaks|English;sell|sold|sold|selling|sells|an old bike;catch|caught|caught|catching|catches|the train;leave|left|left|leaving|leaves|the house").map(x=>{const a=x.split("|");return{b:a[0],p:a[1],pp:a[2],g:a[3],s:a[4],o:a[5],tr:!/^(to|in|for) /.test(a[5])}});
+const ct=a=>a.replace(/^am\b/,"'m").replace(/^is\b/,"'s").replace(/^are\b/,"'re").replace(/^have\b/,"'ve").replace(/^has\b/,"'s").replace(/^will\b/,"'ll").replace(/^would\b/,"'d").replace(/^had\b/,"'d");
+const A=a=>{const c=ct(a);return c!==a?a+"|"+c:a};
+const trv=r=>{let v;do v=pick(V,r);while(!v.tr);return v};
+const ADJ=sp("late;happy;tired;hungry;angry;surprised;ill");
+const TM={ps:sp("every day;on Sundays;every morning;twice a week;at weekends;every evening;after school;every Friday"),pa:sp("yesterday;last night;last week;two days ago;last Sunday;last year;this morning;on Monday"),pc:sp("now;at the moment;right now;today"),pcont:sp("when the phone rang;at 8 o’clock last night;when I arrived;at noon yesterday;when the teacher came in;at this time yesterday"),pf:sp("twice this week;three times;many times;already;today"),ppc:sp("for two hours;since morning;all day;for a long time;since 8 o’clock;for ten minutes"),fu:sp("tomorrow;next week;this weekend;on Saturday;next month"),by:sp("next year;Friday;June;2030;the end of the month")};
+const T={
+ps:r=>{const s=pick(S,r),v=pick(V,r);return[`${s.t} ___ (${v.b}) ${v.o} ${pick(TM.ps,r)}.`,s.f?v.s:v.b]},
+pc:r=>{const s=pick(S,r),v=pick(V,r);return[`${s.t} ___ (${v.b}) ${v.o} ${pick(TM.pc,r)}.`,A(s.be+" "+v.g)]},
+pa:r=>{const s=pick(S,r),v=pick(V,r);return[`${s.t} ___ (${v.b}) ${v.o} ${pick(TM.pa,r)}.`,v.p]},
+pcont:r=>{const s=pick(S,r),v=pick(V,r);return[`${s.t} ___ (${v.b}) ${v.o} ${pick(TM.pcont,r)}.`,s.was+" "+v.g]},
+pp:r=>{const s=pick(S,r),v=pick(V,r),k=Math.floor(r()*3);
+ if(k==0)return[`${s.t} ___ (${v.b}) ${v.o} ${pick(TM.pf,r)}.`,A(s.has+" "+v.pp)];
+ if(k==1)return[`${s.t} ___ (just / ${v.b}) ${v.o}.`,A(s.has+" just "+v.pp)];
+ return[`${s.t} ___ (not / ${v.b}) ${v.o} yet.`,(s.has=="has"?"hasn't":"haven't")+" "+v.pp+"|"+s.has+" not "+v.pp]},
+ppf:r=>{const s=pick(S,r),v=pick(V,r),k=Math.floor(r()*3);
+ if(k==0)return[`When we arrived, ${s.m} ___ (already / ${v.b}) ${v.o}.`,A("had already "+v.pp)];
+ if(k==1)return[`${s.t} ___ (${v.b}) ${v.o} before I called.`,A("had "+v.pp)];
+ return[`${s.t} ___ (not / ${v.b}) ${v.o} before that day.`,"hadn't "+v.pp+"|had not "+v.pp]},
+ppc:r=>{const s=pick(S,r),v=pick(V,r);return[`${s.t} ___ (${v.b}) ${v.o} ${pick(TM.ppc,r)}.`,A(s.has+" been "+v.g)]},
+fut:r=>{const s=pick(S,r),v=pick(V,r),k=Math.floor(r()*3);
+ if(k==0)return[`${s.t} ___ (${v.b}) ${v.o} ${pick(TM.fu,r)}. (plan: going to)`,A(s.be+" going to "+v.b)];
+ if(k==1)return[`I think ${s.m} ___ (${v.b}) ${v.o} ${pick(TM.fu,r)}. (opinion: will)`,A("will "+v.b)];
+ return[`Don’t worry. I ___ (${v.b}) ${v.o} ${pick(TM.fu,r)}. (promise: will)`,A("will "+v.b)]},
+fp:r=>{const s=pick(S,r),v=pick(V,r);return[`By ${pick(TM.by,r)}, ${s.m} ___ (${v.b}) ${v.o}. (future perfect)`,A("will have "+v.pp)]},
+fc:r=>{const s=pick(S,r),v=pick(V,r);return[`This time tomorrow, ${s.m} ___ (${v.b}) ${v.o}. (future continuous)`,A("will be "+v.g)]},
+pas1:r=>{const v=trv(r);return[`${cap(v.o)} ___ (${v.b}) ${pick(sp("every day;every week;in this shop;every morning"),r)}. (present simple)`,"is "+v.pp]},
+pas2:r=>{const v=trv(r);return[`${cap(v.o)} ___ (${v.b}) ${pick(sp("yesterday;last night;last week;in 1990;two days ago"),r)}. (past simple)`,"was "+v.pp]},
+pas3:r=>{const v=trv(r),k=Math.floor(r()*5),o=cap(v.o);
+ return[[`${o} ___ (${v.b}) at the moment. (present continuous)`,"is being "+v.pp],[`${o} must ___ (${v.b}) today. (modal)`,"be "+v.pp],[`${o} ___ (${v.b}) already. (present perfect)`,"has been "+v.pp],[`${o} ___ (${v.b}) when we arrived. (past continuous)`,"was being "+v.pp],[`${o} ___ (${v.b}) by tomorrow. (future perfect)`,A("will have been "+v.pp)]][k]},
+c1:r=>{const a=pick(S,r),b=pick(S,r),v=pick(V,r),x=pick(ADJ,r);return r()<.5?[`If ${a.m} ___ (${v.b}) ${v.o}, ${b.m} will be ${x}.`,a.f?v.s:v.b]:[`If ${a.m} ${a.f?v.s:v.b} ${v.o}, ${b.m} ___ (be) ${x}.`,A("will be")]},
+c2:r=>{const a=pick(S,r),b=pick(S,r),v=pick(V,r),x=pick(ADJ,r);return r()<.5?[`If ${a.m} ___ (${v.b}) ${v.o}, ${b.m} would be ${x}.`,v.p]:[`If ${a.m} ${v.p} ${v.o}, ${b.m} ___ (be) ${x}.`,A("would be")]},
+c3:r=>{const a=pick(S,r),b=pick(S,r),v=pick(V,r),x=pick(ADJ,r);return r()<.5?[`If ${a.m} ___ (${v.b}) ${v.o}, ${b.m} would have been ${x}.`,A("had "+v.pp)]:[`If ${a.m} had ${v.pp} ${v.o}, ${b.m} ___ (be) ${x}.`,A("would have been")]},
+rep1:r=>{const v=pick(V,r),h=r()<.5?"He":"She",l=h.toLowerCase(),k=Math.floor(r()*4);
+ return[[`“I ${v.b} ${v.o}.” → ${h} said ${l} ___ ${v.o}.`,v.p],[`“I am ${v.g} ${v.o}.” → ${h} said ${l} ___ ${v.o}.`,"was "+v.g],[`“I will ${v.b} ${v.o}.” → ${h} said ${l} ___ ${v.o}.`,A("would "+v.b)],[`“I have ${v.pp} ${v.o}.” → ${h} said ${l} ___ ${v.o}.`,A("had "+v.pp)]][k]},
+rep2:r=>{const v=pick(V,r),h=r()<.5?"He":"She",k=Math.floor(r()*4);
+ return[[`“Do you ${v.b} ${v.o}?” → ${h} asked me if I ___ ${v.o}.`,v.p],[`“Why did you ${v.b} ${v.o}?” → ${h} asked me why I ___ ${v.o}.`,A("had "+v.pp)],[`“${cap(v.b)} ${v.o}!” → The teacher told us ___ ${v.o}.`,"to "+v.b],[`“Don’t ${v.b} ${v.o}!” → The teacher told us ___ ${v.o}.`,"not to "+v.b]][k]},
+wish:r=>{const s=pick(S,r),v=pick(V,r);return r()<.5?[`I wish ${s.m} ___ (${v.b}) ${v.o} more often. (present)`,v.p]:[`I wish ${s.m} ___ (${v.b}) ${v.o} yesterday. (past regret)`,A("had "+v.pp)]},
+mp:r=>{const s=pick(S,r),v=pick(V,r),k=Math.floor(r()*5),p=v.pp,h=[["(I’m sure)","must have "+p],["(impossible)","can't have "+p+"|cannot have "+p],["(it’s possible)","might have "+p+"|may have "+p+"|could have "+p],["(advice about the past)","should have "+p],["(it was a mistake)","shouldn't have "+p+"|should not have "+p]][k];
+ return[`${s.t} ___ (${v.b}) ${v.o} ${pick(sp("yesterday;last night;last week"),r)}. ${h[0]}`,h[1]]},
+mod:r=>{const v=pick(V,r),k=Math.floor(r()*6),w=r()<.5?"You":"We";
+ const c=[["(it’s forbidden)","mustn't|must not"],["(it’s a rule: necessary)","must|have to"],["(it’s not necessary)","don't have to|do not have to"],["(advice)","should"],["(bad advice)","shouldn't|should not"]];
+ if(k==5)return[`___ I ${v.b} ${v.o}? (offer)`,"shall"];return[`${w} ___ ${v.b} ${v.o}. ${c[k][0]}`,c[k][1]]},
+ded:r=>{const s=pick(S,r),a=pick(sp("tired;hungry;at home;in Spain;a teacher;rich;happy;ill;busy;late;angry;at work;asleep;hot"),r),k=Math.floor(r()*3);
+ return[`${s.t} ___ be ${a}. ${["(I’m sure it’s true)","(I’m sure it isn’t true)","(it’s possible)"][k]}`,["must","can't|cannot","might|may|could"][k]]},
+ger:r=>{const s=pick(S,r),v=pick(V,r),p=pick(sp("enjoyed:i;avoided:i;finished:i;suggested:i;practised:i;kept:i;imagined:i;missed:i;considered:i;delayed:i;disliked:i;decided:t;hoped:t;wanted:t;promised:t;refused:t;planned:t;managed:t;agreed:t;expected:t;offered:t;needed:t;learned:t;seemed:t"),r).split(":");
+ return[`${s.t} ${p[0]} ___ (${v.b}) ${v.o}.`,p[1]=="i"?v.g:"to "+v.b]},
+rel:r=>{const k=Math.floor(r()*4);
+ if(k==0)return[`The ${pick(sp("man;woman;girl;boy;teacher;doctor;student;neighbour"),r)} ___ ${pick(sp("lives next door;works in a bank;helped me yesterday;called you;is standing at the door;speaks four languages;plays the guitar;teaches us English;won the race;sits next to me"),r)}.`,"who|that"];
+ if(k==1){const x=pick(sp("book|you gave me;phone|is on the table;film|we saw last night;bag|I bought yesterday;car|is parked outside;cake|my mum made;song|is on the radio;jacket|you’re wearing;computer|doesn’t work;key|I lost last week;game|we played yesterday;pen|writes in red"),r).split("|");return[`The ${x[0]} ___ ${x[1]}.`,"which|that"]}
+ if(k==2){const x=pick(sp("restaurant|we had dinner;town|I was born;park|we played as children;school|my sister studies;hotel|we stayed last summer;shop|I bought this dress;city|my grandparents live;street|I grew up;café|we met yesterday;beach|we spent our holiday;house|my friend lives;library|I study"),r).split("|");return[`The ${x[0]} ___ ${x[1]}.`,"where"]}
+ return[`This is the ${pick(sp("man;woman;girl;boy;teacher;doctor;student;neighbour"),r)} ___ ${pick(sp("brother plays football;car was stolen;mother is a nurse;dog is very big;house is near here;phone rang in class;sister lives in Rome;bag was lost"),r)}.`,"whose"]},
+tm:r=>{const t=pick(sp("at:7 o’clock;at:noon;at:midnight;at:night;at:5 pm;at:lunchtime;at:the weekend;at:half past six;on:Monday;on:Friday;on:Sunday morning;on:my birthday;on:5th May;on:Christmas Day;on:Saturday;on:Tuesday evening;in:June;in:summer;in:2020;in:the morning;in:the evening;in:the afternoon;in:winter;in:May;in:April;in:the spring;in:2015"),r).split(":");
+ return[pick(["We meet ___ T.","The party is ___ T.","I’m free ___ T."],r).replace("T",t[1]),t[0]]},
+art:r=>{if(r()<.12)return[pick(sp("___ sun is hot.;___ moon is bright tonight.;Look at ___ sky!;___ Earth goes around the sun.;Close ___ door, please. (we both know which door);___ sea is very warm today.;Where is ___ nearest bank? (one specific bank);___ capital of France is Paris."),r),"the"];
+ const an=r()<.4,n=pick(an?sp("apple;egg;orange;umbrella;elephant;ice cream;idea;engineer;ant;eye;hour;uncle;actor;artist;island;owl;onion;arm;ambulance;envelope"):sp("book;car;dog;cat;bag;pen;table;house;boy;girl;teacher;doctor;banana;cake;flower;chair;school;phone;bike;hat;university;watch;ball;key;clock"),r);
+ return[pick(["I have ___ N.","This is ___ N.","She wants ___ N.","There is ___ N on the table."],r).replace("N",n),an?"an":"a"]},
+be:r=>{const s=pick(S,r);return[`${s.t} ___ ${pick(sp("at home;at school;happy;tired;from Spain;in the garden;hungry;late;very kind;in the park;ready;busy;here;cold;new here"),r)}.`,A(s.be)]},
+qt:r=>{const n=pick(sp("apples;books;friends;eggs;chairs;students;cars;tomatoes;pictures;cups;milk;water;money;sugar;bread;time;rice;cheese;coffee;juice;snow;homework"),r);
+ return pick([[`There aren’t ___ ${n}.`,"any"],[`I’d like ___ ${n}, please.`,"some"],[`Do you have ___ ${n}?`,"any"],[`We bought ___ ${n} yesterday.`,"some"]],r)},
+cs:r=>{const a=pick(sp("tall:taller:tallest;short:shorter:shortest;long:longer:longest;big:bigger:biggest;small:smaller:smallest;old:older:oldest;young:younger:youngest;new:newer:newest;fast:faster:fastest;slow:slower:slowest;cheap:cheaper:cheapest;expensive:more expensive:most expensive;hot:hotter:hottest;cold:colder:coldest;easy:easier:easiest;difficult:more difficult:most difficult;heavy:heavier:heaviest;light:lighter:lightest;happy:happier:happiest;funny:funnier:funniest;busy:busier:busiest;noisy:noisier:noisiest;quiet:quieter:quietest;good:better:best;bad:worse:worst;far:farther:farthest;interesting:more interesting:most interesting;boring:more boring:most boring;beautiful:more beautiful:most beautiful;famous:more famous:most famous;dangerous:more dangerous:most dangerous;important:more important:most important;comfortable:more comfortable:most comfortable;popular:more popular:most popular;friendly:friendlier:friendliest;healthy:healthier:healthiest;lucky:luckier:luckiest;rich:richer:richest;strong:stronger:strongest;weak:weaker:weakest;clean:cleaner:cleanest;dirty:dirtier:dirtiest;safe:safer:safest;thin:thinner:thinnest;wet:wetter:wettest;dry:drier:driest;sunny:sunnier:sunniest;pretty:prettier:prettiest;early:earlier:earliest;late:later:latest"),r).split(":");
+ return r()<.5?[`This one is ___ (${a[0]}) than that one.`,a[1]]:[`This is the ___ (${a[0]}) one of all.`,a[2]]}
+};
+const F=(h,g)=>({h,t:"f",g});
+const Lf=(h,raw,f)=>({h,t:"f",l:sp(raw),f});
+const MC=(h,raw,tp)=>{const P=sp(raw).map(x=>x.split(":"));return{h,t:"m",l:P,f:(p,r)=>{const d=[...new Set(shuf(P.filter(q=>q[2]==p[2]).map(q=>q[1]).filter(w=>w!=p[1]&&w!=p[0]),r))].slice(0,3);return[tp(p),p[1],[p[1],...d]]}}};
+const LK=(h,list,f)=>({h,t:"f",l:list,f});
+const mix=(keys,lab)=>r=>{const k=pick(keys,r),q=T[k](r);return lab[k]?[q[0].slice(0,-1)+" ("+lab[k]+").",q[1]]:q};
+const wh=(raw)=>x=>{const i=x.indexOf(":");return["___ "+x.slice(i+1),x.slice(0,i)]};
+const arr=(raw,fn)=>sp(raw).flatMap(fn);
+const oneAns=x=>{const i=x.lastIndexOf("~");return[x.slice(0,i),x.slice(i+1)]};
+const LV={
+A1:{name:"Beginner",c:[
+F("Verb TO BE: write am, is or are",T.be),
+F("Put the verb in brackets in the PRESENT SIMPLE",T.ps),
+F("Put the verb in brackets in the PRESENT CONTINUOUS (am/is/are + -ing)",T.pc),
+F("Put the verb in brackets in the PAST SIMPLE",T.pa),
+Lf("WH- QUESTION WORD: write what, where, when, who, why or how","what:is your name?;what:is your favourite colour?;what:do you eat for breakfast?;what:is this? It’s a pen. (a thing);what:time is it? (the hour);what:is your hobby?;what:do you do at the weekend?;what:is in your bag?;what:is your mother’s job?;where:do you live? (place);where:is the toilet? (place);where:are you from? (country);where:is my pen? (place);where:do you work? (place);where:is your school? (place);where:does your friend live? (place);where:are the keys? (place);where:do you play football? (place);when:is your birthday? (date);when:does the film start? (time);when:do you get up? (time);when:is the party? (day);when:do you do your homework? (time);when:does school finish? (time);when:is your English lesson? (day);who:is that boy? (person);who:is your best friend? (person);who:is the girl in the red dress? (person);who:lives next door? (person);who:is your teacher? (person);who:is the man at the door? (person);who:is singing? (person);who:are you talking to? (person);why:are you sad? (reason);why:are you late? (reason);why:are you crying? (reason);why:do you like English? (reason);why:is she angry? (reason);why:are you learning English? (reason);why:is the baby laughing? (reason);why:is he running? (reason);how:old are you? (age);how:are you? (feelings);how:do you go to school? By bus. (the way);how:many brothers do you have? (number);how:much is this book? (price);how:tall is your dad? (height);how:do you spell your name? (spelling);how:is the weather today?;how:long is the film? (time)",wh()),
+F("ARTICLES: write a, an or the",T.art),
+F("PREPOSITIONS OF TIME: write in, on or at",T.tm),
+Lf("PLURAL NOUNS: write the plural form","box:boxes;bus:buses;child:children;man:men;woman:women;tooth:teeth;foot:feet;mouse:mice;baby:babies;city:cities;watch:watches;knife:knives;leaf:leaves;wife:wives;potato:potatoes;tomato:tomatoes;photo:photos;sheep:sheep;fish:fish;person:people;dress:dresses;glass:glasses;class:classes;wish:wishes;day:days;boy:boys;toy:toys;story:stories;party:parties;family:families;library:libraries;shelf:shelves;life:lives;thief:thieves;church:churches;brush:brushes;sandwich:sandwiches;bench:benches;lady:ladies;hero:heroes;piano:pianos;roof:roofs;goose:geese;dish:dishes;key:keys;country:countries;month:months;student:students;apple:apples;horse:horses;cat:cats",x=>{const p=x.split(":");return[`one ${p[0]} → two ___`,p[1]]}),
+Lf("MODAL VERB CAN: write can or can’t (yes / no in brackets)","Birds|fly|1;Fish|walk|0;Dogs|swim|1;Cats|fly|0;Babies|read|0;Cars|fly|0;Monkeys|climb|1;Penguins|fly|0;Ducks|swim|1;Snakes|walk|0;Horses|run|1;Fish|swim|1;Pigs|fly|0;Frogs|jump|1;Parrots|talk|1;Cows|drive|0;Pilots|fly planes|1;Chefs|cook|1;Bees|fly|1;Whales|walk|0;Kangaroos|jump|1;Children|learn|1;Teachers|help students|1;Rabbits|run fast|1;Trees|walk|0;Stones|swim|0;Robots|talk|1;Elephants|swim|1;Tigers|swim|1;Dolphins|swim|1;Dolphins|walk|0;Turtles|swim|1;Spiders|climb|1;Sharks|walk|0;Doctors|help people|1;Babies|drive|0;Eagles|fly|1;Worms|fly|0;Bats|fly|1;Ants|carry food|1;Lions|run fast|1;Cows|give milk|1;Cats|climb trees|1;Mice|fly|0;Planes|fly|1;Bikes|fly|0;Singers|sing|1;Fish|climb trees|0;Dogs|talk|0;Birds|build nests|1",x=>{const p=x.split("|");return[`${p[0]} ___ ${p[1]}. (${p[2]=="1"?"yes":"no"})`,p[2]=="1"?"can":"can't|cannot|can not"]}),
+MC("VOCABULARY: choose the opposite","hot:cold;big:small;old:new;fast:slow;happy:sad;tall:short;open:closed;up:down;day:night;black:white;hard:soft;rich:poor;full:empty;clean:dirty;early:late;easy:difficult;good:bad;high:low;wet:dry;heavy:light;cheap:expensive;near:far;young:old;thin:fat;strong:weak;left:right;come:go;buy:sell;start:finish;laugh:cry;love:hate;win:lose;push:pull;give:take;sit:stand;remember:forget;ask:answer;always:never;first:last;inside:outside;before:after;above:below;top:bottom;front:back;summer:winter;morning:evening;north:south;true:false;same:different;quiet:noisy;safe:dangerous;in:out;boy:girl;long:short;sunny:rainy",p=>`The opposite of “${p[0]}” is ___.`)
+]},
+A2:{name:"Elementary",c:[
+F("Put the verb in brackets in the PAST CONTINUOUS (was/were + -ing)",T.pcont),
+F("Put the verb in brackets in the PRESENT PERFECT (have/has + past participle)",T.pp),
+F("Write the COMPARATIVE or SUPERLATIVE form of the adjective in brackets",T.cs),
+F("FIRST CONDITIONAL (if + present, will + verb): put the verb in brackets in the correct form",T.c1),
+F("MODAL VERBS: write must, mustn’t, don’t have to, should, shouldn’t or shall",T.mod),
+Lf("WH- QUESTION WORD: write the first word of the question (who, whose, which, what, how, why, where)","whose:umbrella is this?;whose:book is on the desk?;whose:phone is ringing?;whose:jacket is that?;whose:keys are these?;whose:dog is barking in the garden?;which:of these two bags do you prefer?;which:is your car, the red one or the blue one?;which:bus goes to the station?;which:one is your sister, the tall girl or the short one?;which:of the three films did you like best?;which:bag is yours, the blue one or the black one?;which:film did you watch last night, the new one or the old one?;who:did you go on holiday with?;who:is knocking at the door?;who:wrote this book?;who:did you call last night?;who:are you waiting for?;who:broke the window?;why:did you go to bed so late?;why:are you laughing?;why:didn’t she come to school?;why:is he wearing a coat?;why:did they leave early?;where:were you born?;where:did you buy that jacket?;where:is the nearest bank?;where:are we going tonight?;where:did you put my keys?;what:time does the train leave?;what:kind of music do you like?;what:did you do yesterday?;what:colour is your car?;what:is the weather like in Spain?;what:happened to your arm?;what:day is it today?;what:do you want for dinner?;how:long does the film last?;how:much is this T-shirt?;how:many students are in your class?;how:often do you go to the gym?;how:far is the station?;how:old is your brother?;how:do you spell your surname?;how:tall are you?;how:did you get here?;how:much water do you drink every day?;how:long have you lived here?;how:many people came to the party?;how:often do you visit your grandma?",wh()),
+F("QUANTIFIERS: write some or any",T.qt),
+F("FUTURE: write the verb in brackets with GOING TO (plan) or WILL (opinion / promise)",T.fut),
+Lf("PREPOSITIONS: write the missing preposition","She is afraid ___ spiders.~of;I’m interested ___ history.~in;He is good ___ maths.~at;They travelled ___ train.~by;I’m waiting ___ my friend.~for;The film begins ___ 7.30.~at;He’s married ___ a doctor.~to;We arrived ___ the airport.~at;She is worried ___ the exam.~about;I’m listening ___ music.~to;Look ___ the picture.~at;This book is ___ history.~about;I’m proud ___ my son.~of;He’s bad ___ cooking.~at;She is angry ___ her brother.~with;I agree ___ you.~with;They are different ___ us.~from;He apologised ___ being late.~for;I’m looking ___ my keys.~for;She depends ___ her parents.~on;We’re excited ___ the trip.~about;He’s tired ___ waiting.~of;I paid ___ the tickets.~for;She is jealous ___ her sister.~of;I live ___ Paris.~in;He lives ___ 15 Baker Street.~at;We go ___ school by bus.~to;The bank is ___ the post office and the shop.~between;He’s famous ___ his songs.~for;I’m fond ___ chocolate.~of;He’s keen ___ football.~on;She’s similar ___ her mother.~to;I’m scared ___ heights.~of;We’re ready ___ the test.~for;They’re full ___ energy.~of;I’m satisfied ___ my job.~with;He’s responsible ___ the project.~for;She’s used ___ getting up early.~to;I’m tired ___ my homework.~of;The kids are afraid ___ the dark.~of;He’s allergic ___ nuts.~to;She’s good ___ painting.~at;I’m crazy ___ pizza.~about;We’re thankful ___ your help.~for;He’s popular ___ girls.~with;My house is next ___ the park.~to;I’m not interested ___ sport.~in;She is surprised ___ the price.~at;He’s bad ___ maths.~at;They are good ___ singing.~at;I’m grateful ___ your advice.~for;We’re worried ___ him.~about",oneAns),
+MC("VOCABULARY: choose the correct answer","big:large:s;begin:start:s;glad:happy:s;quick:fast:s;shout:yell:s;unhappy:sad:s;correct:right:s;kind:nice:s;smart:clever:s;afraid:scared:s;mistake:error:s;trip:journey:s;ill:sick:s;little:small:s;enormous:huge:s;finish:end:s;choose:pick:s;fix:repair:s;talk:speak:s;hard:difficult:s;film:movie:s;rubbish:trash:s;holiday:vacation:s;lift:elevator:s;flat:apartment:s;polite:rude:o;lazy:hard-working:o;generous:mean:o;careful:careless:o;include:exclude:o;accept:refuse:o;increase:decrease:o;borrow:lend:o;arrive:leave:o;win:lose:o;full:empty:o;noisy:quiet:o;dangerous:safe:o;modern:old-fashioned:o;tidy:messy:o;cheerful:sad:o;brave:afraid:o;wide:narrow:o;thick:thin:o;strong:weak:o;rich:poor:o;fresh:stale:o;public:private:o;pleasant:unpleasant:o;excited:bored:o",p=>p[2]=="o"?`The opposite of “${p[0]}” is ___.`:`Another word for “${p[0]}” is ___.`)
+]},
+B1:{name:"Intermediate",c:[
+F("Put the verb in brackets in the PAST PERFECT (had + past participle)",T.ppf),
+F("SECOND CONDITIONAL (if + past simple, would + verb): put the verb in brackets in the correct form",T.c2),
+F("PASSIVE VOICE (be + past participle): put the verb in brackets in the tense shown",mix(["pas1","pas2"],{})),
+F("REPORTED SPEECH: write the correct verb form (the tense goes one step back)",T.rep1),
+F("RELATIVE PRONOUNS: write who, which, whose, where or that",T.rel),
+F("GERUND or INFINITIVE: write the verb in brackets as -ing or to + verb",T.ger),
+F("Put the verb in brackets in the PRESENT PERFECT CONTINUOUS (have/has been + -ing)",T.ppc),
+F("MODALS OF DEDUCTION: write must, can’t or might",T.ded),
+LK("LINKING WORDS: write because, so, although or however",[].concat(...sp("We stayed at home|it was raining;I took a taxi|I was late;She went to bed early|she was tired;He wore a coat|it was cold;They cancelled the picnic|it started to rain;I called her|I wanted to say sorry;He didn’t go to work|he was ill;We were hungry|we hadn’t eaten all day;She passed the exam|she studied hard;The shop was closed|it was Sunday;I bought a new phone|my old one was broken;He drank some water|he was thirsty;She smiled|she was happy;I turned on the light|it was dark;We left early|we wanted to avoid the traffic").map(x=>[["R"].concat(x.split("|")),["S"].concat(x.split("|"))]),...sp("It was cold|we went swimming;He is very rich|he isn’t happy;She studied hard|she failed the exam;I was tired|I couldn’t sleep;The film was long|I enjoyed it;It was raining|we had a great day;He has a car|he walks to work;The hotel was cheap|it was very clean;She was ill|she went to school;The test was difficult|I got a good mark").map(x=>[["L"].concat(x.split("|")),["H"].concat(x.split("|"))])),
+ x=>{const[k,a,b]=x;return k=="R"?[`${a} ___ ${b}. (reason)`,"because|as|since"]:k=="S"?[`${cap(b)}, ___ ${lf(a)}. (result)`,"so"]:k=="L"?[`___ ${lf(a)}, ${b}. (contrast: one sentence)`,"although|though"]:[`${a}. ___, ${b}. (contrast: new sentence)`,"however|nevertheless"]}),
+MC("VOCABULARY and PHRASAL VERBS: choose the correct answer","give up:stop trying:p;look after:take care of:p;put off:postpone:p;call off:cancel:p;run out of:have none left:p;take after:be similar to:p;get over:recover from:p;turn down:refuse:p;find out:discover:p;set off:start a journey:p;look forward to:wait with pleasure for:p;bring up:raise a child:p;carry on:continue:p;break down:stop working:p;fill in:complete a form:p;hold on:wait:p;make up:invent:p;pick up:collect:p;show off:try to impress:p;work out:solve:p;cut down on:reduce:p;give back:return:p;look up:search for:p;get along:have a good relationship:p;check in:register at a hotel:p;huge:enormous:s;angry:furious:s;tired:exhausted:s;brave:courageous:s;clever:intelligent:s;quiet:silent:s;scared:frightened:s;happy:delighted:s;funny:amusing:s;allow:permit:s;buy:purchase:s;fix:repair:s;choose:select:s;wealthy:rich:s;strange:odd:s;correct:right:s;finish:complete:s;almost:nearly:s;nervous:anxious:s;talk:speak:s;trip:journey:s;begin:start:s;hard:difficult:s;thin:slim:s;ill:unwell:s",p=>p[2]=="p"?`“${p[0]}” means ___.`:`Another word for “${p[0]}” is ___.`)
+]},
+B2:{name:"Upper-intermediate",c:[
+F("THIRD CONDITIONAL (if + past perfect, would have + past participle): put the verb in brackets in the correct form",T.c3),
+F("ADVANCED PASSIVE: put the verb in brackets in the passive, in the tense or form shown",T.pas3),
+F("REPORTED QUESTIONS and COMMANDS: complete the sentence",T.rep2),
+F("WISH: put the verb in brackets in the correct form",T.wish),
+F("MODALS IN THE PAST: write modal + have + past participle of the verb in brackets",T.mp),
+Lf("WORD FORMATION: write the word that is asked for","decide:decision:noun;develop:development:noun;differ:difference:noun;act:action:noun;pollute:pollution:noun;educate:education:noun;invent:invention:noun;move:movement:noun;argue:argument:noun;employ:employment:noun;achieve:achievement:noun;discuss:discussion:noun;arrive:arrival:noun;depart:departure:noun;improve:improvement:noun;produce:production:noun;protect:protection:noun;communicate:communication:noun;connect:connection:noun;create:creative:adjective;care:careful:adjective;help:helpful:adjective;beauty:beautiful:adjective;danger:dangerous:adjective;fame:famous:adjective;success:successful:adjective;health:healthy:adjective;wealth:wealthy:adjective;mystery:mysterious:adjective;peace:peaceful:adjective;use:useful:adjective;energy:energetic:adjective;careful:carefully:adverb;quick:quickly:adverb;confident:confidently:adverb;happy:happily:adverb;easy:easily:adverb;patient:patiently:adverb;final:finally:adverb;nervous:nervously:adverb;believe:unbelievable:negative adjective;forget:unforgettable:negative adjective;expect:unexpected:negative adjective;usual:unusual:negative adjective;fair:unfair:negative adjective;comfortable:uncomfortable:negative adjective;possible:impossible:negative adjective;polite:impolite:negative adjective;honest:dishonest:negative adjective;legal:illegal:negative adjective",x=>{const p=x.split(":");return[`Write the ${p[2]} of “${p[0]}” → ___`,p[1]]}),
+Lf("PHRASAL VERBS: write the missing particle (up, out, off, in, after, to, down, into, on…)","I’m looking forward ___ meeting you.~to;We ran ___ of milk.~out;She came ___ with a great idea.~up;Please fill ___ this form.~in;He takes ___ his father.~after;They called ___ the match.~off;I can’t put ___ with this noise.~up;Let’s get ___ the bus here.~off;She turned ___ the job offer.~down;I’ll look ___ the problem.~into;He gave ___ smoking last year.~up;Please switch ___ the light.~off;We set ___ early for the airport.~off;They broke ___ after five years.~up;The plane took ___ at six.~off;Hurry ___! We’re late.~up;I’ll pick you ___ at eight.~up;Don’t give ___. Keep trying.~up;She’s getting ___ well with her new boss.~on|along;The meeting was put ___ until Friday.~off;I bumped ___ an old friend.~into;We’re running ___ of time.~out;He grew ___ in a small town.~up;Can you look ___ my cat this weekend?~after;The fire broke ___ at night.~out;She carried ___ working despite the pain.~on;I can’t figure ___ the answer.~out;He showed ___ at the party late.~up;Please turn ___ the music.~down;I’ll sort ___ the problem tomorrow.~out;They’ve fallen ___ over money.~out;She takes ___ running to relax.~up;We must cut ___ on sugar.~down;He made ___ a story.~up;I’m fed ___ with this weather.~up;Let’s get ___ to business.~down;They’ve come ___ with a plan.~up;I’ll get ___ with my homework.~on;Please hand ___ your homework.~in;We’ll find ___ the truth.~out;She stood ___ for her friend.~up;I don’t get ___ with my neighbour.~on|along;The cost adds ___ quickly.~up;They’re dealing ___ the problem.~with;I’m counting ___ you.~on;He’s getting ___ his cold.~over;It depends ___ the weather.~on;Look ___! There’s a car.~out;The alarm went ___ at six.~off;We’re looking ___ a new flat.~for;She takes ___ her mother.~after",oneAns),
+F("MIXED TENSES: put the verb in brackets in the correct tense (the tense is shown)",mix(["pp","ppf","ppc","pcont","fp","fc","pa","ps"],{pp:"present perfect",ppf:"past perfect",ppc:"present perfect continuous",pcont:"past continuous",pa:"past simple",ps:"present simple"})),
+LK("LINKERS: write unless, in case, as long as, otherwise or whereas",[].concat(...[["U","I won’t go|you come with me;She won’t pass|she studies;We can’t start|everyone is here;He won’t tell you|you ask him;You’ll get wet|you take an umbrella;The plant will die|you water it;I can’t help you|you explain the problem;They won’t come|you invite them;We’ll miss the bus|we hurry;The car won’t start|you fix the engine"],["C","Take a coat|it gets cold;I’ll bring a map|we get lost;Write it down|you forget;Take some money|you need a taxi;Leave early|there is traffic;Keep the receipt|you want to return it;Take your passport|they ask for ID;Bring a book|you get bored;Save the file|the computer crashes;Take a sandwich|you get hungry"],["L","You can borrow my book|you return it;I’ll go out|it doesn’t rain;You can stay here|you’re quiet;We’ll have the picnic|the weather is good;You can use my car|you drive carefully;I’ll lend you money|you pay me back;The children can play|they finish their homework;He can come|he behaves well;We’ll go by bike|it’s not too hot;You can have a dog|you walk it every day"],["O","Hurry up|we’ll miss the train;Study hard|you’ll fail the exam;Wear a coat|you’ll be cold;Be quiet|you’ll wake the baby;Leave now|you’ll be late;Eat something|you’ll feel hungry later;Save some money|you’ll have nothing left;Apologise to her|she’ll stay angry;Take your medicine|you won’t get better;Switch off the oven|there will be a fire"],["W","He likes tea|his wife prefers coffee;Anna loves winter|her sister loves summer;I live in the city|my parents live in the country;My brother is tall|I am quite short;Some people enjoy cooking|others hate it;She is very shy|her twin is very outgoing;Cars are fast|bikes are cheaper;Tom is always late|Mia is always early;In the north it rains a lot|in the south it is dry;The first film was great|the second was terrible"]].map(g=>sp(g[1]).map(x=>[g[0]].concat(x.split("|"))))),
+ x=>{const[k,a,b]=x;return k=="U"?[`${a} ___ ${b}.`,"unless"]:k=="C"?[`${a} ___ ${b}.`,"in case"]:k=="L"?[`${a} ___ ${b}.`,"as long as|so long as|provided|providing"]:k=="O"?[`${a}, ___ ${b}.`,"otherwise"]:[`${a}, ___ ${b}. (contrast)`,"whereas|while"]}),
+MC("ADVANCED VOCABULARY: choose the correct answer","reluctant:unwilling:s;vital:essential:s;ancient:very old:s;brief:short:s;abandon:leave behind:s;vague:unclear:s;obvious:clear:s;conceal:hide:s;prevent:stop:s;achieve:accomplish:s;occasionally:sometimes:s;adequate:enough:s;reliable:dependable:s;modest:humble:s;stubborn:obstinate:s;trivial:unimportant:s;fragile:delicate:s;genuine:real:s;hesitate:pause:s;inevitable:unavoidable:s;eager:keen:s;rapid:very fast:s;enormous:gigantic:s;tolerate:put up with:s;demand:insist on:s;increase:decrease:o;accept:reject:o;ancient:modern:o;generous:selfish:o;optimistic:pessimistic:o;permanent:temporary:o;encourage:discourage:o;visible:invisible:o;rare:common:o;expand:shrink:o;victory:defeat:o;include:exclude:o;success:failure:o;possible:impossible:o;polite:rude:o;advantage:disadvantage:o;strict:lenient:o;cheerful:miserable:o;complex:simple:o;major:minor:o;shallow:deep:o;shortage:surplus:o;arrival:departure:o;guilty:innocent:o;maximum:minimum:o",p=>p[2]=="o"?`The opposite of “${p[0]}” is ___.`:`Another word for “${p[0]}” is ___.`)
+]}
+};
+function pool(c,seed){const r=rng(seed);let it=[];
+ if(c.l)it=shuf(c.l,r).map(x=>c.f(x,r));
+ else{const seen=new Set();for(let n=0;it.length<50&&n<8000;n++){const q=c.g(r);if(!seen.has(q[0])){seen.add(q[0]);it.push(q)}}}
+ for(let k=0;it.length<50;k++)it.push(it[k]);return it.slice(0,50)}
+const CP={};
+const CH="FILL THE TEXT (any words): write the missing word in each gap. Verbs, prepositions, articles… (5 points)";
+const RH="READING: read the text, then choose the correct answer";
+const CZ={
+A1:[
+"My name [[is]] Anna. I [[am]] twelve years old. I live [[in]] a small town. I have [[a]] brother and a sister. We [[like]] (like) pizza.",
+"It [[is]] Monday morning. Tom [[gets up]] (get up) at seven. He [[has]] (have) breakfast in the kitchen. Then he [[goes]] (go) to school [[by]] bus.",
+"This is my room. It [[is]] small but nice. There [[are]] two chairs and a table. The cat is [[on]] the table. I [[can]] see a big tree. The tree [[is]] green.",
+"Today is Saturday. We [[are]] at the park. The sun [[is shining|'s shining]] (shine). My dad [[plays]] (play) football with my brother. My mum [[is reading|'s reading]] (read) a book. I [[am eating|'m eating]] (eat) an ice cream.",
+"Last Sunday, my family [[visited]] (visit) my grandma. We [[went]] (go) by car. She [[made]] (make) a big cake. We [[ate]] (eat) it in the garden. Then we [[watched]] (watch) a film.",
+"I have a dog. [[His]] name is Max. He [[has]] (have) big brown eyes. Max [[can]] run very fast. He [[likes]] (like) playing [[in]] the park.",
+"I live [[in]] London. My school [[is]] near my house. I [[walk]] (walk) to school every day. My friends [[are]] very nice. We [[play]] (play) football after school.",
+"Yesterday I [[was]] very tired. I [[went]] (go) to bed at nine. I [[slept]] (sleep) for ten hours. This morning I [[had]] (have) a big breakfast. Now I [[am|'m]] happy.",
+"My mother [[is]] a doctor. She [[works]] (work) in a hospital. She [[helps]] (help) sick people. My father [[is]] a teacher. He [[teaches]] (teach) English.",
+"I like animals. The zoo [[is]] open every day. There [[are]] many animals. I [[can]] see a big elephant. It [[has]] (have) a long nose. Monkeys [[climb]] (climb) trees."],
+A2:[
+"Last summer, we [[went]] (go) to Spain. The weather [[was]] hot and sunny. We stayed [[in]] a small hotel [[near|next to|by]] the beach. It was the [[best]] (good) holiday ever.",
+"I have [[lived]] (live) in this city for ten years. There [[are]] many parks, but there isn’t [[any]] beach. It is [[bigger]] (big) than my old town. I [[have never been|'ve never been]] (never / be) to Paris.",
+"Yesterday I [[was watching]] (watch) TV when the phone [[rang]] (ring). It [[was]] my best friend. She [[wanted]] (want) to go shopping. I [[said]] (say) yes.",
+"My doctor says I [[should]] (advice) sleep eight hours. I [[mustn't|must not]] (forbidden) smoke. I [[don't have to|do not have to]] (not necessary) go to the gym, but I should walk every day. If I [[follow]] (follow) this advice, I [[will feel|'ll feel]] (feel) better.",
+"Tom is [[going to]] (plan) have a party on Saturday. He has [[already]] bought some food, but he hasn’t bought [[any]] drinks [[yet]]. He thinks his friends [[will]] (opinion) bring some.",
+"A: How [[much]] does this jacket cost? B: Twenty euros. A: That’s [[cheaper]] (cheap) than the other one. How [[many]] colours do you have? B: We have [[some]] blue and black ones. A: Can I [[try]] (try) it on?",
+"Mia [[has]] a small flat [[in]] the city centre. She [[has lived|'s lived]] (live) there [[since]] 2020. Every morning she [[walks]] (walk) to work.",
+"We [[arrived]] (arrive) at the airport at six o’clock. The plane [[was]] late, so we [[waited]] (wait) for two hours. I was bored, [[so]] I read a magazine. Finally, we [[got]] (get) on the plane.",
+"My sister is [[taller]] (tall) than me, but I am [[older]] (old). She is the [[most]] popular girl in her class because she [[is]] very kind. She [[can]] speak three languages.",
+"Last night, I [[had]] (have) a strange dream. I [[was walking]] (walk) in a forest when I [[saw]] (see) a big bear. I [[wasn't|was not]] afraid. I [[said]] (say) hello and it smiled."],
+B1:[
+"When I arrived at the station, the train [[had left]] (leave). I decided [[to take]] (take) a taxi, [[although|though|even though]] it was expensive. The driver, [[who]] was very friendly, [[drove]] (drive) fast.",
+"If I [[won]] (win) the lottery, I [[would buy|'d buy]] (buy) a big house. I [[would give|'d give]] (give) some money to my family. My brother [[would be|'d be]] (be) very happy, [[because|as|since]] he needs a new car.",
+"This castle [[was built]] (build) in 1450. It [[is visited]] (visit) by thousands of tourists every year. The guide, [[whose]] name is Paul, says it [[has been|'s been]] (be) a museum since 1950. Last year the roof [[was repaired]] (repair).",
+"My teacher said she [[was]] (be) pleased with our work. She told us [[to read]] (read) more books. She asked me if I [[had finished|'d finished]] (finish) my project. I said I [[hadn't|had not]] finished it yet. She said I [[could]] bring it on Monday.",
+"I enjoy [[cooking]] (cook), but I can’t afford [[to buy]] (buy) expensive food. My friend, [[who]] is a chef, suggested [[using]] (use) simple ingredients. [[However|Nevertheless]], it is still difficult.",
+"I [[have been learning|'ve been learning]] (learn) English for three years. I haven’t got [[enough]] time to study more. Last week I [[met]] (meet) a tourist [[who|that]] needed help. I [[was]] very proud of myself.",
+"He looks tired. He [[must]] (I’m sure) be ill, because he [[has been coughing|'s been coughing]] (cough) all day. If he [[doesn't rest|does not rest]] (not / rest), he [[will get|'ll get]] (get) worse. He [[should]] (advice) stay in bed.",
+"After we [[had finished|'d finished]] (finish) dinner, we went for a walk, [[even though|although|though]] it was raining. We [[didn't take|did not take]] (not / take) an umbrella, [[so]] we got wet. We wish we [[had taken|'d taken]] (take) one.",
+"She [[used to]] live in London. She misses [[living]] (live) there. The house [[where]] she grew up is now a shop. She would like [[to go]] (go) back, [[but]] her job is here.",
+"The match [[was cancelled|was canceled]] (cancel) because of the rain. The players, [[who|that]] had trained hard, were disappointed. [[Despite|In spite of]] being sad, they [[promised]] (promise) [[to come]] again next week."],
+B2:[
+"If I [[had known|'d known]] (know) about the strike, I [[would have left|'d have left]] (leave) earlier. I [[should have checked|should've checked]] (check) the news. [[Unless]] I find a taxi, I will be late. I [[wish]] I had listened to the radio.",
+"The new bridge [[is being built|'s being built]] (build) at the moment. It [[will have been finished|'ll have been finished]] (finish) by June. The old one [[was damaged]] (damage) in a storm. People [[have been told|'ve been told]] (tell) to use the ferry. [[Although|Though]] it is slow, the ferry is cheap.",
+"She asked me [[if|whether]] I had ever been abroad. I told her I [[had lived|'d lived]] (live) in Spain for two years. She said she [[would love|'d love]] (love) to go there. I advised her [[to learn]] (learn) Spanish first, [[otherwise]] she would not understand anyone.",
+"He [[gave up]] (stop) his job last year to start a charity. He [[takes after]] (be similar to) his mother, who [[brought up]] (raise) four children alone. [[Although|Though]] he is busy, he always [[looks after]] (take care of) his old neighbours.",
+"Mark [[can't have|cannot have]] (impossible) left yet, because his car is still outside. He [[might be|may be|could be]] (possible) upstairs. If he [[were|was]] here, he [[would answer|'d answer]] the phone. He [[must have forgotten]] (I’m sure; forget) it again.",
+"By the time we [[arrived]] (arrive), the concert [[had already started|'d already started]] (already / start). We [[had been driving|'d been driving]] (drive) for five hours, [[so]] we were exhausted. We [[wish]] we had left earlier.",
+"The [[development]] (develop) of technology has changed our lives [[dramatically]] (dramatic). Some people are [[worried]] (worry) about the [[pollution]] (pollute), but others are [[optimistic]] (optimism).",
+"Not only [[did]] he forget my birthday, but he also [[lost]] (lose) my present. I wish he [[had been|'d been]] (be) more careful. [[Had]] he told me earlier, I [[would have bought|'d have bought]] (buy) another one.",
+"Scientists [[have discovered|'ve discovered]] (discover) a new planet. It [[is believed|'s believed]] (believe) [[to be]] twice as big as Earth. [[Whereas|While]] Earth has water, this planet looks dry. Researchers [[are going to|'re going to]] (plan) study it next year.",
+"I [[would rather|'d rather]] stay at home than go out tonight. I [[have been working|'ve been working]] (work) since six, [[so]] I’m exhausted. If you [[hadn't told|had not told]] (not / tell) me about the film, I [[wouldn't have known|would not have known]] about it."]
+};
+const RD={
+A1:[
+["Tom is ten years old. He lives in London with his mother, father and little sister. He goes to school by bus. His favourite subject is art. After school he plays football with his friends.","How old is Tom?~ten|nine|eleven","Where does Tom live?~in London|in Paris|in Rome","How does he go to school?~by bus|by car|on foot","What is his favourite subject?~art|maths|music","What does he do after school?~plays football|watches TV|reads books"],
+["Anna has a small cat. The cat’s name is Lulu. Lulu is white and black. She likes milk and fish. She sleeps on Anna’s bed. Anna loves her cat very much.","What is the cat’s name?~Lulu|Lily|Luna","What colour is Lulu?~white and black|brown|grey","What does Lulu like?~milk and fish|bread|apples","Where does Lulu sleep?~on Anna’s bed|in the garden|in a box","Does Anna love her cat?~Yes, very much.|No.|Not really."],
+["It is Saturday. The weather is sunny and warm. Ben and his dad are at the park. They are flying a red kite. Ben’s mum is at home. She is cooking lunch.","What day is it?~Saturday|Sunday|Monday","What is the weather like?~sunny and warm|cold and rainy|windy and cold","Where are Ben and his dad?~at the park|at school|at home","What colour is the kite?~red|blue|green","What is Ben’s mum doing?~cooking lunch|reading|sleeping"],
+["My name is Sara. I get up at seven o’clock. I have breakfast at half past seven. I have bread and milk. I go to school at eight. School finishes at two.","When does Sara get up?~at seven|at eight|at six","What does she have for breakfast?~bread and milk|eggs|cereal","What time does she have breakfast?~half past seven|seven|eight","When does she go to school?~at eight|at seven|at two","When does school finish?~at two|at three|at one"],
+["This is my room. It is small but nice. There is a bed, a desk and a big window. On the desk there are books and a lamp. My bag is under the chair.","How is the room?~small but nice|big and old|dark","What is on the desk?~books and a lamp|a cat|food","Where is the bag?~under the chair|on the bed|on the desk","What is in the room?~a bed, a desk and a window|a sofa and a TV|a table and a fridge","Is the room big?~No, it is small.|Yes, it is very big.|We don’t know."],
+["Mia likes fruit. She eats an apple every morning. At lunch she has a sandwich and a banana. She does not like oranges. In the evening she drinks tea with her grandma.","What does Mia eat in the morning?~an apple|a banana|a sandwich","What does she have at lunch?~a sandwich and a banana|rice|pasta","Which fruit does she not like?~oranges|apples|bananas","What does she drink in the evening?~tea|milk|juice","Who does she drink tea with?~her grandma|her friend|her sister"],
+["Dan has a bike. It is blue and new. He rides it to the shop every Sunday. Today he is buying milk and bread. His sister cannot ride a bike, so she walks.","What colour is Dan’s bike?~blue|red|black","How often does he go to the shop?~every Sunday|every day|every Friday","What is he buying today?~milk and bread|apples|fish","Can his sister ride a bike?~No, she can’t.|Yes, she can.|Yes, very well.","How does his sister go?~she walks|by car|by bus"],
+["We are at the zoo today. I can see big elephants and funny monkeys. The monkeys are eating bananas. My little brother is afraid of the lions. We have lunch at one o’clock.","Where are they?~at the zoo|at school|at the park","What are the monkeys eating?~bananas|apples|nuts","Who is afraid of the lions?~the little brother|the writer|the father","What can the writer see?~elephants and monkeys|lions and tigers|dogs and cats","When is lunch?~at one o’clock|at two o’clock|at twelve"],
+["Lisa is a nurse. She works in a big hospital. She starts work at six in the morning. She helps sick people. She finishes work at four. After work she is tired, so she goes to bed early.","What is Lisa’s job?~nurse|teacher|doctor","Where does she work?~in a hospital|in a school|in a shop","When does she start work?~at six|at four|at eight","When does she finish work?~at four|at six|at seven","Why does she go to bed early?~she is tired|she is ill|she is happy"],
+["Yesterday was my birthday. I am eleven now. My friends came to my house. We played games and ate pizza. My mum made a chocolate cake. I got a new book and a football.","How old is the writer now?~eleven|ten|twelve","Who came to the house?~friends|teachers|cousins","What did the mum make?~a chocolate cake|pizza|ice cream","What did the writer get?~a book and a football|a bike|a phone","What did they do?~played games|watched a film|went shopping"]],
+A2:[
+["Last summer, Anna spent two weeks in Spain with her cousin Maria. They stayed in a small hotel near the beach. The weather was hot, so they swam every morning. In the afternoons they visited museums or went shopping. Anna’s favourite day was Sunday, when they took a boat trip to a small island. She wants to go back next year.","How long was Anna in Spain?~two weeks|two days|two months","Who did she go with?~her cousin|her sister|her friend","What did they do in the mornings?~swam|visited museums|went shopping","Which day did Anna like best?~Sunday|Saturday|Friday","What does Anna want to do next year?~go back to Spain|visit Italy|stay at home"],
+["Peter works as a bus driver in Manchester. He starts at 5 a.m., so he goes to bed at nine every evening. He likes his job because he meets many people, but he doesn’t like the traffic in the city centre. At weekends he plays tennis with his brother, and on Sundays they have lunch at their grandmother’s house.","What is Peter’s job?~bus driver|taxi driver|pilot","Why does he go to bed early?~he starts work at 5 a.m.|he is ill|he doesn’t like TV","What does he like about his job?~meeting people|the traffic|the money","What does he do at weekends?~plays tennis|goes shopping|works","Where do they have lunch on Sundays?~at their grandmother’s house|in a restaurant|at home"],
+["The Blue Café is my favourite place in town. It is small and quiet, and the coffee is cheap. The waiter, Marco, always remembers my name. I usually go there on Friday afternoons to read or to meet my friend Elena. Last Friday we stayed for three hours because it was raining outside.","Why does the writer like the café?~it is quiet and cheap|it is big|it is near school","Who is Marco?~the waiter|the writer’s brother|a friend","When does the writer usually go?~Friday afternoons|Monday mornings|Sunday evenings","Who does the writer meet there?~Elena|Marco|their mother","Why did they stay for three hours last Friday?~it was raining|they were hungry|the café was closed"],
+["Dear Sam, I’m writing from Rome! The city is beautiful but very hot. Yesterday we visited the Colosseum, and today we are going to see the Vatican. The pizza here is fantastic. We are staying in a hotel near the station. I’ll send you a postcard. See you soon, Kate.","Where is Kate?~in Rome|in Paris|in Madrid","What is the weather like?~very hot|cold|rainy","What did they do yesterday?~visited the Colosseum|saw the Vatican|went to the beach","What are they going to do today?~see the Vatican|visit the Colosseum|go home","Where are they staying?~in a hotel near the station|with friends|in a flat"],
+["I used to live in a small village, but now I live in a big city. In the village, I had a garden and a dog. Now I have a flat on the tenth floor, and I can’t keep a pet. I miss the quiet, but I like the city because there are more things to do, like going to the cinema or the theatre.","Where does the writer live now?~in a big city|in a village|in a small town","What did the writer have in the village?~a garden and a dog|a flat|a cat","Why can’t the writer keep a pet?~they live in a flat on the tenth floor|they dislike animals|they have no money","What does the writer miss?~the quiet|the cinema|the flat","What does the writer like about the city?~there is more to do|it is quiet|it is cheap"],
+["On Saturday, Tom and Lucy went to a football match. They took the bus because the stadium is far away. The match was exciting: their team scored two goals in the last ten minutes and won 3–2. After the game, they bought pizza and went home, tired but very happy.","How did they get to the stadium?~by bus|by car|on foot","Why was the match exciting?~goals in the last minutes|it was very long|it rained","What was the final score?~3–2|2–2|3–1","When did their team score two goals?~in the last ten minutes|at the start|before half-time","What did they do after the game?~bought pizza|went shopping|watched TV"],
+["Sofia wants to be healthier. She has stopped eating sweets, and she walks to work instead of taking the bus. She has also started to go swimming twice a week. After two months she feels stronger and has more energy, but she says that giving up chocolate was the hardest part.","What does Sofia want?~to be healthier|to lose her job|to buy a car","How does she go to work now?~she walks|by bus|by bike","How often does she swim?~twice a week|every day|once a month","How does she feel after two months?~stronger|tired|bored","What was hardest for her?~giving up chocolate|swimming|walking"],
+["The school trip to the science museum was on Wednesday. We met at eight o’clock and travelled by coach for two hours. In the museum, we saw a big model of the solar system and made our own small rocket. The teacher said we must not run or shout. We had lunch in the garden and got back to school at five.","When was the trip?~on Wednesday|on Friday|on Monday","How long was the journey?~two hours|one hour|four hours","What did they make?~a small rocket|a robot|a map","What were the rules?~don’t run or shout|don’t eat|don’t take photos","Where did they have lunch?~in the garden|in the museum|on the coach"],
+["Mr and Mrs Brown own a small bakery. They get up at four o’clock every morning to make bread and cakes. The shop opens at seven, and by nine there is usually a long queue. Their daughter helps them on Saturdays. Mr Brown says that their chocolate cake is the most popular one.","What do the Browns own?~a bakery|a restaurant|a café","What time do they get up?~at four|at seven|at nine","When does the shop open?~at seven|at four|at nine","Who helps on Saturdays?~their daughter|their son|a neighbour","Which cake is the most popular?~chocolate|apple|lemon"],
+["Last night I couldn’t sleep because my neighbours were having a party. The music was very loud, and people were singing until three o’clock in the morning. This morning I was so tired that I made a mistake and went to work in two different shoes. My colleagues laughed, but I didn’t think it was funny.","Why couldn’t the writer sleep?~the neighbours had a party|there was a storm|of a bad dream","Until when were people singing?~three o’clock|midnight|six o’clock","What mistake did the writer make?~wore two different shoes|missed the bus|forgot the keys","How did the colleagues react?~they laughed|they were angry|they didn’t notice","How does the writer feel about it?~it wasn’t funny|it was very funny|proud"]],
+B1:[
+["Many people think that robots will take over most jobs, but experts disagree. According to a recent report, machines will replace some tasks, such as sorting packages, but they will also create new jobs, for example in programming and maintenance. The report advises young people to learn skills that robots cannot copy, like creativity and communication, because these will always be valuable.","What do many people think?~robots will take over most jobs|robots are too expensive|nobody will need jobs|robots are dangerous","What can machines replace?~some tasks|all jobs|only teachers|only drivers","Which new jobs will appear?~programming and maintenance|farming|acting|driving","What does the report advise?~learn skills robots can’t copy|avoid technology|stop studying|move abroad","Which skills will stay valuable?~creativity and communication|speed and strength|memory|typing"],
+["Marta moved to Canada three years ago to study biology. At first she found the winters extremely hard, and she missed her family and her mother’s cooking. However, she soon made friends at university, and now she enjoys skiing and ice-skating. She plans to stay after graduating, although she will visit home every summer.","Why did Marta move?~to study biology|to work|to get married|to ski","What was difficult at first?~the winters|the language|her studies|money","What did she miss?~her family and her mother’s cooking|her old school|the sea|her car","What does she enjoy now?~skiing and ice-skating|swimming|cooking|hiking","What does she plan to do?~stay in Canada|go home for good|move to another country|stop studying"],
+["The old library in our town was going to be closed because it cost too much money. Hearing this, local residents started a campaign. They collected signatures, organised book sales, and wrote to the mayor. After six months, the council changed its mind and agreed to keep the library open, as long as volunteers help run it.","Why was the library going to close?~it cost too much|nobody read|it was dangerous|it was too small","What did residents do?~started a campaign|built a new library|moved the books|went on strike","Which was one of their actions?~organised book sales|painted the building|closed the town|sold the building","How long did the campaign take?~six months|six weeks|two years|one day","What condition did the council set?~volunteers must help|people must pay|shorter opening hours|a new building"],
+["I have never been a morning person, but my new job starts at seven, so I had to change my habits. I now go to bed at ten and put my alarm clock on the other side of the room, so I have to get out of bed to switch it off. It has been difficult, but after two weeks I’m already feeling more awake in the mornings.","What kind of person is the writer?~not a morning person|an early bird|a night worker|a student","Why did the writer change habits?~the new job starts at seven|an illness|a bet|a baby","Where is the alarm clock now?~far from the bed|under the pillow|in the kitchen|in the bathroom","Why is it placed there?~to force the writer out of bed|to hear it better|it is broken|to save space","How does the writer feel now?~more awake|more tired|angry|bored"],
+["Last month, a young cyclist rescued a family whose car had broken down in a snowstorm. He was riding home when he noticed their lights flashing on the side of the road. He gave them his warm jacket, called the emergency services and stayed with them until help arrived. The family sent him a thank-you letter, and the local newspaper wrote about him.","What happened to the family?~their car broke down|they got lost|they had an accident|they ran out of food","What was the weather like?~a snowstorm|fog|heavy rain|very hot","How did the cyclist notice them?~their lights were flashing|he heard shouting|they called him|he knew them","What did he give them?~his warm jacket|his bike|food|his phone number","What did the newspaper do?~wrote about him|gave him money|hired him|sold his story"],
+["Tourism is important for Iceland, but it also causes problems. Every year, more visitors come to see the waterfalls and glaciers, and some of them damage the fragile nature by walking off the paths. To protect the landscape, the government has introduced a small tax for tourists, and the money is used to build safer paths and clean toilets.","Why is tourism a problem?~visitors damage nature|hotels are empty|it is too expensive|it is illegal","What do tourists come to see?~waterfalls and glaciers|castles|deserts|big cities","What do some visitors do wrong?~walk off the paths|drive too fast|light fires|feed animals","What has the government introduced?~a tax for tourists|a ban on tourism|free tickets|new airports","What is the money used for?~safer paths and toilets|advertising|teachers’ salaries|a new airport"],
+["My grandfather was a fisherman all his life. He used to wake up at three in the morning and sail out before the sun rose. He says the sea taught him patience, because sometimes he waited hours without catching anything. Now he is retired, but he still walks to the harbour every day just to look at the boats.","What was the grandfather’s job?~fisherman|sailor in the navy|farmer|baker","When did he wake up?~at three in the morning|at six|at midnight|at five in the evening","What did the sea teach him?~patience|courage|swimming|geography","What does he do now?~walks to the harbour|sails every day|works in a shop|sleeps all day","How does he feel about the sea?~he still loves it|he hates it|he fears it|he is bored of it"],
+["Yesterday our flight was delayed by five hours because of a technical problem. At first, the airline offered us free sandwiches, but as the delay got longer, they gave everyone a voucher for a hotel meal. We eventually landed at midnight, and our suitcases arrived the next day. Despite everything, the staff were polite and apologised several times.","Why was the flight delayed?~a technical problem|bad weather|a strike|a late pilot","How long was the delay?~five hours|two hours|a whole day|thirty minutes","What did the airline give first?~free sandwiches|hotel rooms|money|nothing","When did they land?~at midnight|in the afternoon|at six|the next day","What was positive?~the staff were polite|the food was good|the plane was new|it was cheap"],
+["Tara used to be afraid of public speaking. Her hands would shake and her voice would disappear. Then she joined a drama club, where she learned to breathe slowly and to look at the audience. Last week she gave a speech to two hundred people and received a standing ovation. She says that preparation is the secret.","What was Tara afraid of?~public speaking|heights|water|dogs","What happened when she was nervous?~her hands shook and her voice disappeared|she ran away|she fainted|she cried","What helped her?~a drama club|a book|medicine|a new job","How many people heard her speech?~two hundred|twenty|two thousand|nobody","What does she say is the secret?~preparation|luck|talent|silence"],
+["Cities around the world are trying to reduce traffic. In Paris, some streets are now closed to cars on Sundays, and in Oslo the city centre is almost car-free. Researchers have found that air quality improves quickly, and that shops do not lose customers as many owners feared. Instead, people stay longer and spend more time walking.","What are cities trying to do?~reduce traffic|build more roads|ban bikes|close shops","What happens in Paris on Sundays?~some streets are car-free|all shops close|buses stop|taxis are free","Which city is almost car-free?~Oslo|London|Rome|Madrid","What improves quickly?~air quality|house prices|the weather|public transport","What did shop owners fear?~losing customers|higher rent|noise|crime"]],
+B2:[
+["Sleep researchers have long warned that teenagers need more rest than adults, yet most schools start before eight o’clock. A study in Seattle, where start times were moved by almost an hour, found that students slept thirty-four minutes longer on average, and their attendance and grades improved. Critics argue that later starts clash with sports practice and parents’ work schedules, but supporters insist that these problems are easier to solve than exhausted classrooms.","What is the main point of the text?~later school starts benefit teenagers|teenagers sleep too much|schools should close early|adults need more sleep","What did the Seattle study find?~more sleep and better grades|worse attendance|no change|shorter lessons","Who are the critics?~people worried about schedules|researchers|only teachers|teenagers","What do supporters think?~the problems can be solved|the study is wrong|sport should stop|nothing should change","“Exhausted classrooms” suggests that…~students lack rest|teachers are lazy|rooms are small|noise is high"],
+["When the café opened last year, few people believed it would survive. It sits at the end of a quiet street, far from the tourist trail, and the owner, Hana, had no experience of running a business. Yet within months, customers were queuing at the door. Hana attributes this to a simple rule: every visitor is greeted by name after their second visit. ‘People don’t come back for coffee,’ she says. ‘They come back to be remembered.’","Why did people doubt the café?~remote location and an inexperienced owner|high prices|bad coffee|it was too big","What happened within months?~queues appeared|it closed|prices fell|Hana left","What is Hana’s rule?~greet visitors by name|give free coffee|open earlier|play music","What does Hana think customers want?~to feel remembered|cheap coffee|fast service|a big menu","The tone of the text is…~admiring|critical|bored|angry"],
+["The introduction of self-service checkouts was supposed to make shopping faster, but the results have been mixed. Although some customers appreciate the speed when they buy only a few items, many complain about technical errors and having to scan products themselves. Some supermarkets have even removed the machines after noticing an increase in theft. Experts suggest that the technology works best when staff are available to help rather than to replace human workers entirely.","What was the aim of self-service checkouts?~faster shopping|more jobs|lower prices|fewer customers","Who likes them?~people buying few items|elderly shoppers|staff|thieves","Why did some supermarkets remove them?~more theft|they were expensive|nobody used them|staff demanded it","What do experts recommend?~keep staff to help|remove all staff|ban the machines|raise prices","“Mixed” results means…~both good and bad|completely bad|unclear|surprising"],
+["Having lived abroad for a decade, Daniel returned to his hometown expecting to feel at home. Instead, he found that the streets he remembered had been rebuilt, his friends had moved on, and even the local dialect sounded unfamiliar. He realised that he had been carrying an image of a place that no longer existed. It took him a year, he says, to stop comparing the town with his memories and start exploring it as a newcomer.","What did Daniel expect?~to feel at home|to find new friends|to find work|to leave again","What had changed?~streets, friends and dialect|only prices|nothing|the weather","What did he realise?~his image of the town was outdated|he hated the town|he had been rude|people avoided him","How long did it take him to adapt?~a year|a month|a decade|a week","What did he finally do?~explored the town as a newcomer|moved abroad again|rebuilt the street|wrote a book"],
+["Contrary to popular belief, multitasking does not make people more productive. Brain scans show that when we switch between tasks, we lose time and concentration each time, and the quality of our work suffers. One experiment found that employees who checked their email only twice a day completed projects significantly faster than those who responded to every message immediately. The researchers’ advice is simple: do one thing at a time.","What is the writer’s view of multitasking?~it is not productive|it is useful|it is easy|it is a talent","What happens when we switch tasks?~we lose time and focus|we learn faster|we fall asleep|we relax","What did the experiment compare?~email habits|diets|sleep times|salaries","Who finished projects faster?~those who checked email twice a day|those who answered immediately|nobody|managers","The researchers advise people to…~do one thing at a time|work longer hours|buy new devices|stop using email"],
+["The village of Monterosso had been dying for years: the young left for the cities, the school closed, and the shop was about to follow. Then a retired architect proposed an unusual idea — to offer empty houses for one euro to anyone willing to renovate them. Within a year, forty families had arrived, among them artists, remote workers and a baker. The shop now has a waiting list for deliveries, and the school reopened in September.","What was the village’s problem?~people were leaving|flooding|crime|too many tourists","What was the architect’s idea?~sell empty houses for one euro|build a factory|close the shop|attract tourists","Who arrived in the village?~artists, remote workers and a baker|only students|soldiers|doctors","What has happened to the school?~it reopened|it closed for ever|it moved|it is for sale","“Was about to follow” means the shop…~would soon close|had just opened|was famous|was moving"],
+["Although the new policy was announced with great fanfare, it quickly became clear that few people understood what it actually meant. The documents were long and full of technical language, and even the ministers explaining it contradicted each other during interviews. A public survey showed that only one in five citizens could correctly describe the main changes, which has led opposition politicians to call for the plan to be rewritten in plain English.","How was the policy announced?~with great publicity|in secret|very quietly|badly","What was wrong with the documents?~long and technical|too short|in another language|missing","What did the ministers do?~contradicted each other|agreed completely|refused to talk|resigned","How many citizens understood it?~one in five|half|most|nobody","What do opponents want?~a rewrite in plain English|a vote|to cancel everything|new ministers"],
+["I used to think that learning a language was a matter of memorising vocabulary lists until I spent a summer working in a bakery in Lisbon. No one there spoke English, so I had to ask for things, make jokes and apologise for mistakes in Portuguese all day long. By August I was dreaming in the language. Looking back, I learnt more in those eight weeks than in four years of evening classes.","What did the writer once believe?~learning means memorising lists|languages are impossible|English is enough|classes are best","Where did the writer work?~in a bakery in Lisbon|in a school|in a hotel|in a bank","Why was the experience effective?~the writer had to use the language|the pay was good|there was a teacher|there was a book","What happened by August?~the writer dreamed in Portuguese|went home|gave up|was fired","How long was the stay?~eight weeks|four years|a month|a year"],
+["Wildlife experts are puzzled by the sudden disappearance of thousands of bees in the region. Some blame pesticides, while others point to a parasite that spreads rapidly when summers are warm. Whatever the cause, farmers are worried, as many of their crops depend on pollination. Several of them have started planting wildflowers along the edges of their fields in the hope that this will encourage the surviving bees to stay.","What puzzles the experts?~bees are disappearing|there are too many bees|crops are new|wildflowers are growing","Which causes are suggested?~pesticides and a parasite|noise and light|floods|cold winters","Why are farmers worried?~crops need pollination|bees sting|prices fall|the land is dry","What have some farmers done?~planted wildflowers|sold their crops|bought bees|used more pesticides","“Puzzled” means…~confused|angry|pleased|frightened"],
+["Few inventions have changed daily life as quickly as the smartphone. In less than two decades, it has replaced cameras, maps, alarm clocks and even wallets. Yet its popularity is not without cost: surveys suggest that many users check their phones more than a hundred times a day and feel anxious when they cannot. Some psychologists now recommend ‘digital detoxes’, in which people deliberately stay offline for a day or a weekend.","How fast did the smartphone change life?~very quickly|slowly|not at all|only in cities","What has it replaced?~cameras, maps and wallets|cars|books only|houses","How often do many users check their phones?~over a hundred times a day|ten times a day|once a day|never","How do users feel without their phones?~anxious|relaxed|sleepy|proud","What is a ‘digital detox’?~staying offline for a time|buying a new phone|a special diet|a computer game"]]
+};
+const NM=[["Tom","he"],["Anna","she"],["Mia","she"],["Ben","he"],["Sara","she"],["Dan","he"],["Lena","she"],["Max","he"]];
+const SK={A1:["ps","pa"],A2:["pa","pp","pcont"],B1:["ppf","pas","ppc"],B2:["mixed","advpas"]};
+const BADV=new Set(sp("live;lose;leave;catch;break")),ACT=new Set(sp("eat;watch;work;study;cook;play;clean;wash;paint;read;write;build;drive;sing;help;wait;walk;visit;carry;speak;call")),PAS=new Set(sp("write;build;clean;open;paint;wash;send;sell;pay;make;cook;read;carry;visit;call;eat;find;buy;give;drive"));
+const gaps=x=>[...x.matchAll(/\[\[(.+?)\]\]/g)].map(m=>m[1]);
+function story(l,t){
+ const r=rng(hash(l+"story"+t)),nm=pick(NM,r),n=nm[0],p=nm[1],P=cap(p),ks=SK[l],k=ks[t%ks.length];
+ const vs=shuf(V.filter(v=>!BADV.has(v.b)),r).slice(0,5),va=shuf(V.filter(v=>ACT.has(v.b)),r).slice(0,5),tv=shuf(V.filter(v=>PAS.has(v.b)&&v.tr),r).slice(0,5);
+ const b=v=>`(${v.b})`,s=(w,v,a)=>`${w} [[${a}]] ${b(v)} ${v.o}.`;
+ let h,x;
+ if(k=="ps"){h="PRESENT SIMPLE";x=vs.map((v,i)=>s([`Every day, ${n}`,`Then ${p}`,`After that, ${p}`,`In the evening, ${p}`,`Before bed, ${p}`][i],v,v.s)).join(" ")}
+ if(k=="pa"){h="PAST SIMPLE";x=`Yesterday was a busy day for ${n}. `+vs.map((v,i)=>s([`In the morning, ${p}`,`Then ${p}`,`After that, ${p}`,`In the afternoon, ${p}`,`At night, ${p}`][i],v,v.p)).join(" ")}
+ if(k=="pp"){h="PRESENT PERFECT (have/has + past participle)";const q=vs;x=[`${n} [[${A("has "+q[0].pp)}]] ${b(q[0])} ${q[0].o} already.`,`${P} [[${A("has "+q[1].pp)}]] ${b(q[1])} ${q[1].o} today.`,`${P} [[${A("has just "+q[2].pp)}]] (just / ${q[2].b}) ${q[2].o}.`,`${P} [[hasn't ${q[3].pp}|has not ${q[3].pp}]] (not / ${q[3].b}) ${q[3].o} yet.`,`${P} [[${A("has "+q[4].pp)}]] ${b(q[4])} ${q[4].o} this week.`].join(" ")}
+ if(k=="pcont"){h="PAST CONTINUOUS (was/were + -ing)";x=va.map((v,i)=>s([`At eight o’clock last night, ${n}`,`At nine, ${p}`,`At ten, ${p}`,`At eleven, ${p}`,`At midnight, ${p}`][i],v,"was "+v.g)).join(" ")}
+ if(k=="ppf"){h="PAST PERFECT (had + past participle)";const q=vs;x=[`Before the party, ${n} had a lot to do. By six o’clock, ${p} [[${A("had "+q[0].pp)}]] ${b(q[0])} ${q[0].o}.`,`By seven, ${p} [[${A("had "+q[1].pp)}]] ${b(q[1])} ${q[1].o}.`,`When the guests arrived, ${p} [[${A("had already "+q[2].pp)}]] (already / ${q[2].b}) ${q[2].o}.`,`${P} [[hadn't ${q[3].pp}|had not ${q[3].pp}]] (not / ${q[3].b}) ${q[3].o} before that day.`,`By nine o’clock, ${p} [[${A("had "+q[4].pp)}]] ${b(q[4])} ${q[4].o} too.`].join(" ")}
+ if(k=="pas"){h="PASSIVE VOICE (was + past participle)";x="The shop was very busy yesterday. "+tv.map((v,i)=>`${cap(v.o)} [[was ${v.pp}]] ${b(v)} ${["in the morning","at noon","in the afternoon","in the evening","at night"][i]}.`).join(" ")}
+ if(k=="ppc"){h="PRESENT PERFECT CONTINUOUS (have/has been + -ing)"}
+ if(k=="ppc"){x=`${n} is very tired today. `+va.map((v,i)=>`${P} [[${A("has been "+v.g)}]] ${b(v)} ${v.o} ${["for two hours","since morning","all day","for ten minutes","since 8 o’clock"][i]}.`).join(" ")}
+ if(k=="mixed"){h="MIXED TENSES (the tense is shown in brackets)";const q=vs;x=[`Last year, ${n} [[${q[0].p}]] (${q[0].b} – past simple) ${q[0].o}.`,`Before that, ${p} [[${A("had "+q[1].pp)}]] (${q[1].b} – past perfect) ${q[1].o}.`,`So far this month, ${p} [[${A("has "+q[2].pp)}]] (${q[2].b} – present perfect) ${q[2].o}.`,`Right now, ${p} [[${A("is "+va[0].g)}]] (${va[0].b} – present continuous) ${va[0].o}.`,`By next year, ${p} [[${A("will have "+q[4].pp)}]] (${q[4].b} – future perfect) ${q[4].o}.`].join(" ")}
+ if(k=="advpas"){h="ADVANCED PASSIVE (the form is shown in brackets)";const q=tv,o=i=>cap(q[i].o);x="A busy week at the office. "+[`${o(0)} [[${A("is being "+q[0].pp)}]] (${q[0].b} – present continuous passive) at the moment.`,`${o(1)} must [[be ${q[1].pp}]] (${q[1].b} – modal passive) by Friday.`,`${o(2)} [[${A("has been "+q[2].pp)}]] (${q[2].b} – present perfect passive) already.`,`${o(3)} [[was being ${q[3].pp}]] (${q[3].b} – past continuous passive) when we arrived.`,`${o(4)} [[${A("will have been "+q[4].pp)}]] (${q[4].b} – future perfect passive) by tomorrow.`].join(" ")}
+ return{h:`FILL THE TEXT (verbs): put each verb in brackets in the correct form – ${h} (5 points)`,x};
+}
+const NREG=[4,4,4,4,4,3,3,3,3,3];
+function buildTest(l,t){
+ if(t>=10)return buildSpecial(l,t);
+ if(!CP[l])CP[l]=LV[l].c.map((c,i)=>({c,it:pool(c,hash(l+i))}));
+ const out=[];
+ CP[l].forEach((p,ci)=>p.it.slice(t*5,t*5+NREG[ci]).forEach(q=>{
+  if(p.c.t=="m"){const s=shuf(q[2]);out.push(["m",p.c.h,q[0],s,s.indexOf(q[1])])}else out.push(["f",p.c.h,q[0],null,q[1]])}));
+ const c1=CZ[l][t],s=story(l,t);
+ out.push(["c",CH,c1,null,gaps(c1)]);out.push(["c",s.h,s.x,null,gaps(s.x)]);
+ const rd=RD[l][t];rd.slice(1).forEach(qq=>{const a=qq.split("~"),o=a[1].split("|"),sh=shuf(o);out.push(["m",RH,a[0],sh,sh.indexOf(o[0]),rd[0]])});
+ return out}
+const $=id=>document.getElementById(id);
+let user="",HIST=[],lv,tn,Q,i,score,done,choice,log,view="login",onYes=null,offline=false;
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ans=q=>(q[0]=="f"?q[4].split("|")[0]:q[3][q[4]]).replace(/'/g,"’");
+const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=t=>new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const MKT=[
+[/ADVANCED VOCABULARY/,"Напреден вокабулар","повторувај ги синонимите и антонимите со картички."],
+[/VOCABULARY/,"Вокабулар","повторувај ги зборовите и фразалните глаголи со картички."],
+[/Verb TO BE/,"Глаголот „to be“ (am / is / are)","I → am, he/she/it → is, we/you/they → are."],
+[/PRESENT PERFECT CONTINUOUS/,"Present Perfect Continuous","have/has been + глагол со -ing, за нешто што почнало во минатото и трае сè уште."],
+[/PRESENT PERFECT/,"Present Perfect","have/has + трет облик на глаголот (seen, gone), со already, just, yet, ever."],
+[/PRESENT SIMPLE/,"Present Simple","за навики; кај he/she/it се додава -s (she plays)."],
+[/PRESENT CONTINUOUS/,"Present Continuous","am/is/are + глагол со -ing, за нешто што се случува сега."],
+[/PAST CONTINUOUS/,"Past Continuous","was/were + глагол со -ing, за дејство во тек во одреден момент во минатото."],
+[/PAST PERFECT/,"Past Perfect","had + трет облик, за дејство што се случило пред друго дејство во минатото."],
+[/PAST SIMPLE/,"Past Simple","завршено дејство во минатото; научи ги неправилните глаголи (go – went)."],
+[/COMPARATIVE/,"Споредување на придавки","кратки: taller / tallest; долги: more / most interesting; неправилни: good – better – best."],
+[/FIRST CONDITIONAL/,"First Conditional","If + present simple, will + глагол (реална можност)."],
+[/SECOND CONDITIONAL/,"Second Conditional","If + past simple, would + глагол (замислена ситуација сега)."],
+[/THIRD CONDITIONAL/,"Third Conditional","If + past perfect, would have + трет облик (минато што не се случило)."],
+[/MODALS OF DEDUCTION/,"Модални глаголи за заклучување","must = сигурен сум, can’t = сигурен сум дека не е, might = можно е."],
+[/MODALS IN THE PAST/,"Модални глаголи во минато","must / can’t / might / should + have + трет облик."],
+[/MODAL VERB CAN/,"Can / can’t","се користи за способност; после can глаголот е без -s и без to."],
+[/MODAL VERBS/,"Модални глаголи","mustn’t = забрането, don’t have to = не мора, should = совет, shall = понуда."],
+[/WH-/,"Прашални зборови","научи кој збор за што се користи (who, whose, which, what, where, when, why, how)."],
+[/ARTICLES/,"Членови a / an / the","an пред самогласен звук (an apple), a пред согласен (a book), the за позната работа."],
+[/PREPOSITIONS OF TIME/,"Предлози за време","at = час, on = ден или датум, in = месец, година, дел од денот."],
+[/PREPOSITIONS/,"Предлози по придавки и глаголи","учи ги како целина (afraid of, good at, interested in)."],
+[/PLURAL/,"Множина на именки","неправилни форми: child – children, man – men, knife – knives."],
+[/QUANTIFIERS/,"Some / any","some во потврдни реченици, any во одрични реченици и прашања."],
+[/FUTURE/,"Going to и will","going to за план, will за мислење, одлука или ветување."],
+[/ADVANCED PASSIVE/,"Напреден пасив","is being built, must be done, has been done, will have been done."],
+[/PASSIVE/,"Пасив","be + трет облик на глаголот (is made, was written)."],
+[/REPORTED QUESTIONS/,"Прикажани прашања и наредби","if / why + ред на зборови како во изјавна реченица; наредби: told me to + глагол."],
+[/REPORTED SPEECH/,"Прикажан говор","времето оди чекор назад (am → was, will → would, have → had)."],
+[/RELATIVE/,"Односни заменки","who за луѓе, which за работи, where за места, whose за припадност."],
+[/GERUND/,"Герунд или инфинитив","после enjoy, avoid, finish → -ing; после decide, hope, want → to + глагол."],
+[/LINKING WORDS/,"Сврзници","because = причина, so = резултат, although и however = спротивност."],
+[/LINKERS/,"Сврзници","unless, in case, as long as, otherwise, whereas."],
+[/WISH/,"Wish","wish + past simple (сега), wish + past perfect (жалење за минатото)."],
+[/WORD FORMATION/,"Творба на зборови","наставки (-tion, -ful, -ly) и префикси (un-, im-, dis-)."],
+[/PHRASAL VERBS/,"Фразални глаголи","учи ги како цели изрази (give up, look after, put off)."],
+[/MIXED TENSES/,"Мешани времиња","внимавај на временските зборови (since, already, yesterday, by next year)."]
+];
+function mk(h){
+ if(/^LISTENING \(sentence/.test(h))return{n:"Слушање – кратки реченици",t:"слушај повеќепати и забележувај броеви, време и место."};
+ if(/^LISTENING \(fill/.test(h))return{n:"Слушање – пополнување празни места",t:"слушај бавно и обрни внимание на правописот на зборовите."};
+ if(/^LISTENING \(text/.test(h))return{n:"Слушање – разбирање на текст",t:"слушај го целиот текст и барај одговор на секое прашање."};
+ if(/^SPEAKING \(read/.test(h))return{n:"Читање на глас",t:"читај бавно и јасно, изговарај го секој збор."};
+ if(/^SPEAKING \(answer/.test(h))return{n:"Одговарање на глас",t:"одговарај со цела реченица (My name is…, I like…)."};
+ if(/^READING/.test(h))return{n:"Читање со разбирање",t:"прочитај го текстот внимателно и барај ги клучните зборови во него."};
+ if(/^FILL THE TEXT \(any/.test(h))return{n:"Текст со празни места",t:"внимавај на предлози, членови и глаголи во контекст."};
+ for(const m of MKT)if(m[0].test(h))return/^FILL THE TEXT/.test(h)?{n:"Текст – "+m[1],t:m[2]}:{n:m[1],t:m[2]};
+ return{n:h,t:""}}
+function advice(topics,score,total){
+  if(score==total)return "Браво! Немаш ниту една грешка. Продолжи со следниот тест.";
+  const e=Object.entries(topics||{});
+  const weak=e.filter(x=>x[1][0]<x[1][1]).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).slice(0,3);
+  const good=e.filter(x=>x[1][0]==x[1][1]).slice(0,2).map(x=>mk(x[0]).n);
+  let s="Треба повеќе да вежбаш: "+weak.map(x=>{const m=mk(x[0]);return m.n+" ("+x[1][0]+"/"+x[1][1]+" точни)"+(m.t?" – "+m.t.replace(/\.$/,""):"")}).join("; ")+".";
+  if(good.length)s+=" Добро ти оди: "+good.join(", ")+".";
+  return s}
+function weakAll(){
+  const agg={};HIST.forEach(e=>Object.entries(e.topics||{}).forEach(([h,v])=>{const n=mk(h).n;agg[n]=agg[n]||[0,0];agg[n][0]+=v[0];agg[n][1]+=v[1]}));
+  const w=Object.entries(agg).filter(x=>x[1][1]>=5&&x[1][0]/x[1][1]<.75).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).slice(0,3);
+  return w.length?'<div class="advice"><b>Најмногу вежбај:</b> '+w.map(x=>esc(x[0])+' ('+Math.round(x[1][0]/x[1][1]*100)+'% точни)').join(", ")+'.</div>':''}
+async function api(method,body){const r=await fetch("/api",{method,credentials:"same-origin",headers:{"content-type":"application/json","x-csrf":"1"},body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error(r.status);return r.json()}
+const pk=()=>"tte:pending:"+user.toLowerCase();
+const getP=()=>{try{return JSON.parse(st.get(pk())||"[]")}catch(e){return[]}};
+let GUEST=null;
+const LIMITMSG="You’ve used your 3 free tests. Create a free account to unlock all 70+ tests and save your results.";
+async function save(entry){HIST.push(entry);try{const r=await api("POST",{entry});if(r.guest)GUEST=r.guest;return true}catch(e){
+ if(e.message=="403"){HIST.pop();if(window.GE)GE.openSignup(LIMITMSG);return false}
+ if(e.message=="401"&&window.GE)GE.openLogin("Your session expired. Please log in again.");
+ const p=getP();p.push(entry);st.set(pk(),JSON.stringify(p));return false}}
+async function flushPending(){const p=getP(),keep=[];for(const entry of p){try{await api("POST",{entry})}catch(e){if(!/^(400|403)$/.test(e.message))keep.push(entry)}}st.set(pk(),JSON.stringify(keep))}
+const best=(l,t)=>{const e=HIST.filter(x=>x.level==l&&x.test==t).sort((a,b)=>b.score-a.score)[0];return e?e.score+' / '+e.total:null};
+function ask(msg,fn){$("mt").textContent=msg;onYes=fn;$("md").classList.add("on")}
+function setTop(show){$("prog").style.display=show?"block":"none";$("rs").hidden=!show;$("menu").hidden=!user}
+const gnote=()=>GUEST?'<div class="note">Guest: '+GUEST.done+' of '+GUEST.limit+' free tests used. <a href="#" id="gsu">Create a free account</a> to unlock all tests.</div>':'';
+async function boot(){
+  view="boot";user="Guest";HIST=[];setTop(false);$("card").innerHTML='<p class="q">Loading…</p>';
+  try{
+    const m=await (await fetch("/auth/me",{credentials:"same-origin"})).json();
+    user=m.user?m.user.username:"Guest";GUEST=m.user?null:(m.guest||{done:0,limit:3});
+    const d=await api("GET");HIST=d.history||[];if(d.guest)GUEST=d.guest;offline=false;
+  }catch(e){HIST=[];offline=true}
+  flushPending();home();
+}
+function home(){
+  view="home";setTop(false);
+  $("card").innerHTML='<div class="type">Hi, '+esc(user)+' 👋</div>'+(offline?'<div class="fb bad">Can’t reach the server. Results will be saved when the connection works.</div>':'')+gnote()+'<p class="q">Choose your level</p>'+Object.keys(LV).map(k=>'<button class="opt lvl" data-l="'+k+'"><b>'+k+'</b> · '+LV[k].name+'<small>12 tests: 10 numbered + listening + speaking</small></button>').join("")+'<button class="opt lvl" id="hist">📊 My history<small>'+HIST.length+' tests done</small></button><button class="ghost" id="lo">Log out</button>';
+  document.querySelectorAll(".lvl[data-l]").forEach(b=>b.onclick=()=>levelPage(b.dataset.l));
+  $("hist").onclick=historyPage;{const lo=$("lo");if(lo)lo.remove();const g=$("gsu");if(g)g.onclick=e=>{e.preventDefault();GE.openSignup()}}
+}
+function levelPage(l){
+  view="level";lv=l;setTop(false);
+  let h='<div class="type">Level '+l+' · '+LV[l].name+'</div><p class="q">Choose a test</p><div class="grid">';
+  for(let t=0;t<12;t++){const b=best(l,t);h+='<button class="opt tbtn'+(t>9?' sp':'')+'" data-t="'+t+'"><b>'+tname(t)+'</b><small>'+(b!==null?'Best: '+b:'Not done yet')+'</small></button>'}
+  $("card").innerHTML=h+'</div><button class="main alt" id="back">Back</button>';
+  document.querySelectorAll(".tbtn").forEach(b=>b.onclick=()=>start(+b.dataset.t));$("back").onclick=home;
+}
+function historyPage(){
+  view="history";setTop(false);
+  const H=HIST.slice().sort((a,b)=>b.ts-a.ts);
+  let h='<div class="type">History · '+esc(user)+'</div><p class="q">My tests</p>';
+  if(!H.length)h+='<p>No tests yet. Do your first test!</p>';
+  else h+=weakAll()+H.map(e=>'<button class="opt hbtn" data-id="'+esc(e.id)+'"><b>'+e.level+' · '+tname(e.test)+'</b> — '+e.score+' / '+e.total+' ('+Math.round(e.score/e.total*100)+'%)<small>'+fmt(e.ts)+'</small></button>').join("");
+  $("card").innerHTML=h+'<button class="main alt" id="back">Back</button>';
+  document.querySelectorAll(".hbtn").forEach(b=>b.onclick=()=>detail(b.dataset.id));$("back").onclick=home;
+}
+function detail(id){
+  const e=HIST.find(x=>x.id==id);if(!e)return historyPage();view="detail";
+  const tp=Object.entries(e.topics||{}).map(x=>'<div><b class="'+(x[1][0]==x[1][1]?'ok':'bad')+'">'+x[1][0]+'/'+x[1][1]+'</b> '+esc(mk(x[0]).n)+'</div>').join("");
+  const ms=e.mistakes||[];
+  $("card").innerHTML='<div class="score"><div class="type">'+e.level+' · '+tname(e.test)+' · '+fmt(e.ts)+'</div><div class="big">'+e.score+' / '+e.total+'</div></div><div class="advice">'+esc(advice(e.topics,e.score,e.total))+'</div><div class="review"><b>Topics</b>'+tp+'</div>'+(ms.length?'<div class="review"><b>Mistakes</b>'+ms.map(l=>'<div>'+esc(l.q)+'<br><b class="bad">Your answer: '+esc(l.given)+'</b> · <b class="ok">Correct: '+esc(l.right)+'</b></div>').join("")+'</div>':'')+'<button class="main alt" id="back">Back to history</button>';
+  $("back").onclick=historyPage;
+}
+let tot=50,topics={},mist=[];
+const TOTAL=()=>Q.reduce((s,q)=>s+(q[0]=="c"?q[4].length:q[0]=="s"?2:1),0);
+function start(t){if(GUEST&&GUEST.done>=GUEST.limit){if(window.GE)GE.openSignup(LIMITMSG);return}tn=t;Q=buildTest(lv,t);tot=TOTAL();i=0;score=0;topics={};mist=[];view="test";setTop(true);show();window.scrollTo(0,0)}
+function addT(h,p,m){topics[h]=topics[h]||[0,0];topics[h][0]+=p;topics[h][1]+=m}
+function ctx(t,k){let c=-1;const s=t.replace(/\[\[(.+?)\]\]/g,(m,a)=>{c++;return c==k?"\u0001":a.split("|")[0]});const p=s.indexOf("\u0001");return"…"+s.slice(Math.max(0,p-45),p).replace(/^\S*\s/,"")+" ___ "+s.slice(p+1,p+30).replace(/\s\S*$/,"")+"…"}
+function show(){
+  const q=Q[i],N=Q.length;done=false;choice=null;cleanup();
+  $("pb").style.width=(i/N*100)+"%";$("cnt").textContent=lv+" · "+tname(tn)+" · "+(i+1)+" of "+N;$("sc").textContent="Score: "+score+" / "+tot;
+  let h='<div class="type">'+esc(q[1])+'</div>'+(q[6]?audioBar(q):'')+(q[5]?'<div class="passage">'+esc(q[5])+'</div>':'');
+  if(q[0]=="c"){const ps=q[2].split(/\[\[.+?\]\]/);h+='<div class="cloze">'+ps.map((p,k)=>esc(p)+(k<ps.length-1?'<span class="gn">'+(k+1)+'</span><input type="text" class="cz" data-k="'+k+'" aria-label="Gap '+(k+1)+'" autocomplete="off" autocapitalize="off" spellcheck="false">':'')).join("")+'</div>'}
+  else{h+='<p class="q">'+esc(q[2])+'</p>';
+    if(q[0]=="s")h+=speakHtml(q);
+    else if(q[0]=="f")h+='<input type="text" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer">';
+    else h+=q[3].map((t,k)=>'<button class="opt" data-k="'+k+'">'+esc(t)+'</button>').join("")}
+  const typed=q[0]!="m";
+  h+='<div id="fb"></div><button id="go" class="main'+(typed?' stick':'')+'"'+(typed?'':' disabled')+'>Submit answer</button>';
+  $("card").innerHTML=h;
+  if(q[6])bindAudio(q);
+  if(q[0]=="s")bindSpeak(q);
+  else if(q[0]=="f"){const inp=$("inp");inp.focus({preventScroll:true});inp.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();$("go").click()}}}
+  else if(q[0]=="c"){const L=[...document.querySelectorAll(".cz")];if(L[0])L[0].focus({preventScroll:true});L.forEach((x,k)=>x.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();k<L.length-1?L[k+1].focus():$("go").click()}})}
+  else document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(done)return;choice=+b.dataset.k;document.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));$("go").disabled=false});
+  $("go").onclick=()=>done?next():submit();
+}
+function submit0(){
+  const q=Q[i];
+  if(q[0]=="c"){
+    const inp=[...document.querySelectorAll(".cz")];
+    if(inp.every(x=>!x.value.trim())){$("fb").innerHTML='<div class="fb bad">Type your answers first.</div>';return}
+    let pts=0;const wr=[];
+    q[4].forEach((a,k)=>{const v=inp[k].value.trim(),ok=a.split("|").map(norm).includes(norm(v));inp[k].disabled=true;inp[k].classList.add(ok?"ok":"bad");if(ok)pts++;else wr.push([k,v,a.split("|")[0].replace(/'/g,"’")])});
+    score+=pts;addT(q[1],pts,q[4].length);wr.forEach(w=>mist.push({q:ctx(q[2],w[0]),given:w[1]||"—",right:w[2],topic:q[1]}));
+    done=true;$("sc").textContent="Score: "+score+" / "+tot;
+    $("fb").innerHTML=pts==q[4].length?'<div class="fb ok">5 / 5 · Bravo Tijanche 💪🎉🥳</div>':'<div class="fb '+(pts?'part':'bad')+'"><b>'+pts+' / '+q[4].length+' correct.</b> <span>Correct answers: '+wr.map(w=>'('+(w[0]+1)+') <b>'+esc(w[2])+'</b>').join(", ")+'</span></div>';
+    $("go").textContent=i==Q.length-1?"See my result":"Next question";return}
+  let ok,given;
+  if(q[0]=="f"){const inp=$("inp");given=inp.value.trim();
+    if(!given){$("fb").innerHTML='<div class="fb bad">Type your answer first.</div>';inp.focus();return}
+    ok=q[4].split("|").map(norm).includes(norm(given));inp.disabled=true;inp.classList.add(ok?"ok":"bad")}
+  else{given=q[3][choice];ok=choice===q[4];
+    document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;b.classList.remove("sel");if(k===q[4])b.classList.add("ok");else if(k===choice)b.classList.add("bad")})}
+  done=true;if(ok)score++;addT(q[1],ok?1:0,1);if(!ok)mist.push({q:q[2],given,right:ans(q),topic:q[1]});
+  $("sc").textContent="Score: "+score+" / "+tot;
+  $("fb").innerHTML=ok?'<div class="fb ok">Bravo Tijanche 💪🎉🥳</div>':'<div class="fb bad">Not quite. <span>The correct answer is: <b>'+esc(ans(q))+'</b></span></div>';
+  $("go").textContent=i==Q.length-1?"See my result":"Next question";
+}
+function next(){cleanup();i++;i>=Q.length?finish():show()}
+function finish(){
+  const N=tot;view="result";
+  $("pb").style.width="100%";$("cnt").textContent="Test complete";
+  const wrong=mist.slice(0,100);
+  const entry={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:Date.now(),level:lv,test:tn,score,total:N,topics,mistakes:wrong};
+  const p=Math.round(score/N*100);
+  const msg=p>=90?"Excellent work, "+esc(user)+"! 🌟":p>=70?"Great job! Keep practising.":p>=50?"Good effort. A little more practice and you’ll get there.":"Keep going. Review the mistakes below and try again.";
+  $("card").innerHTML='<div class="score"><div class="type">'+lv+' · '+tname(tn)+' · Your result</div><div class="big">'+score+' / '+N+'</div><p class="q" style="margin-bottom:4px">'+p+'%</p><p>'+msg+'</p></div><div class="advice">'+esc(advice(topics,score,N))+'</div><p class="note" id="sv">Saving your result…</p>'+
+  (wrong.length?'<div class="review"><b>Review your mistakes</b>'+wrong.map(l=>'<div>'+esc(l.q)+'<br><b class="bad">Your answer: '+esc(l.given)+'</b> · <b class="ok">Correct: '+esc(l.right)+'</b></div>').join("")+'</div>':'<p>No mistakes. Perfect score!</p>')+
+  '<button class="main" id="again">Restart test</button><button class="main alt" id="back">Back to '+lv+' tests</button>';
+  $("again").onclick=()=>ask("Restart this test? Your score will be lost.",()=>start(tn));
+  $("back").onclick=()=>levelPage(lv);
+  save(entry).then(ok=>{const s=$("sv");if(s)s.textContent=ok?"Saved to your history ✓":"Couldn’t save right now. It will be saved later."});
+}
+$("rs").onclick=()=>ask("Restart this test? Your progress and score will be lost.",()=>start(tn));
+$("menu").onclick=()=>view=="test"?ask("Leave this test and go to the menu? Your progress will be lost.",home):(view=="login"?0:home());
+$("no").onclick=()=>$("md").classList.remove("on");
+$("yes").onclick=()=>{$("md").classList.remove("on");const f=onYes;onYes=null;if(f)f()};
+const LH1="LISTENING (sentence): listen, then choose the correct answer",LH2="LISTENING (fill in the gaps): listen and write the missing words (5 points)",LH3="LISTENING (text): listen to the text, then answer the questions",SH1="SPEAKING (read aloud): read the sentence out loud (2 points)",SH2="SPEAKING (answer): answer the question out loud in a full sentence (2 points)";
+const LR={A1:.85,A2:.9,B1:.95,B2:1};
+const LD={
+A1:{s:["My birthday is on the fifth of May.~When is the birthday?~5th May|15th May|5th June","The shop opens at nine o’clock.~What time does the shop open?~9:00|8:00|10:00","I have two brothers and one sister.~How many brothers does the speaker have?~two|one|three","She is wearing a red dress and black shoes.~What colour are her shoes?~black|red|white","The cat is under the table.~Where is the cat?~under the table|on the table|in the box","My phone number is seven, four, one, eight, two.~What is the last number?~two|eight|one","It is cold and rainy today.~What is the weather like?~cold and rainy|hot and sunny|warm and windy","He plays football every Saturday.~When does he play football?~every Saturday|every Sunday|every day","We are having pasta for dinner.~What are they having for dinner?~pasta|pizza|fish","My mother works in a hospital.~Where does the speaker’s mother work?~in a hospital|in a school|in a bank"],
+g:["My name is [[Tina]]. I am [[eleven]] years old. I live in a [[small]] town. I have a [[dog]]. His name is [[Max]].","On Saturday I get up at [[nine]]. I eat [[bread]] and drink [[milk]]. Then I go to the [[park]] with my [[friends]]."],
+t:[["Hello, I’m Ben. I’m twelve and I live in a big house with my parents. My room is next to the kitchen. I have a blue bike and a small dog called Spot. After school I play with Spot in the garden. At six o’clock we have dinner.","How old is Ben?~twelve|ten|eleven","Who does he live with?~his parents|his friends|his aunt","What is next to his room?~the kitchen|the garden|the bathroom","What is the dog’s name?~Spot|Max|Rex","When do they have dinner?~at six|at seven|at five"],
+["Today is Sunday. Anna and her mum go to the market. They buy apples, bread and cheese. The apples are red and very cheap. Then they have an ice cream in the park. Anna chooses chocolate. She is very happy.","Where do they go?~to the market|to school|to the zoo","What do they buy?~apples, bread and cheese|fish and rice|milk and eggs","What colour are the apples?~red|green|yellow","Where do they have ice cream?~in the park|at home|at the market","What does Anna choose?~chocolate|vanilla|strawberry"]]},
+A2:{s:["The train to Manchester leaves from platform four at ten past nine.~Which platform is it?~platform four|platform nine|platform ten","I’d like a cheese sandwich and a large orange juice, please.~What does the speaker want to drink?~orange juice|apple juice|tea","Could you tell me how to get to the post office?~What does the speaker want?~directions to the post office|a taxi|a stamp","I’ve lost my wallet, so I’m going to the police station.~Why is the speaker going to the police?~they lost their wallet|they saw an accident|they need a map","The film starts at half past seven, but we should arrive early.~When does the film start?~7:30|7:15|8:30","My sister is taller than me, but I am older.~Who is older?~the speaker|the sister|they are twins","Because of the rain, the match has been cancelled.~Why was the match cancelled?~the rain|the cold|a strike","I usually go to work by bus, but today I’m walking.~How does the speaker go to work today?~on foot|by bus|by car","You mustn’t use your phone during the exam.~What is forbidden?~using a phone|using a pen|asking questions","We’re going to have a picnic by the lake if the weather is nice.~Where will they have a picnic?~by the lake|in the park|at home"],
+g:["Last weekend I visited my [[grandparents]] in the [[countryside]]. We went for a long [[walk]] and picked some [[mushrooms]]. In the evening, my grandmother cooked a delicious [[soup]].","The flight to [[Madrid]] was delayed by two [[hours]]. We waited at the [[airport]] and read [[magazines]]. At last, the [[plane]] took off."],
+t:[["Good morning, how can I help you? I’m looking for a jacket for my brother. He’s tall and thin, and he likes dark colours. We have this black one for sixty euros, or a blue one for forty-five. The blue one looks nice. Can I try it on? Of course. The changing rooms are at the back.","Who is the jacket for?~the speaker’s brother|the speaker|a friend","What does he like?~dark colours|bright colours|big sizes","How much is the blue jacket?~45 euros|60 euros|40 euros","What does the customer want to do?~try on the blue one|buy the black one|leave the shop","Where are the changing rooms?~at the back|upstairs|near the door"],
+["Hi Sam, it’s Julia. I’m calling about Saturday. The party starts at eight, not seven, because Tom has to work late. Could you bring some drinks? I’ll make the food. Also, don’t forget your swimming costume, because we’re using the pool! Call me back if you can’t come. Bye!","Who is calling?~Julia|Tom|Sam","What time does the party start?~eight|seven|nine","Why is it later?~Tom works late|it is raining|the food isn’t ready","What should Sam bring?~drinks|food|music","What else should Sam bring?~a swimming costume|a gift|a towel"]]},
+B1:{s:["If the weather stays bad, the outdoor concert will be moved to the main hall.~Where will the concert be if it rains?~in the main hall|outside|in the park","By the time we arrived, the film had already started.~What had happened when they arrived?~the film had started|the film was over|the cinema was closed","Despite the heavy traffic, we managed to get to the airport on time.~What was the problem?~heavy traffic|a broken car|bad weather","I’ve been learning the guitar for six months, and I’m finally able to play a whole song.~How long has the speaker been learning?~six months|six years|six weeks","The manager asked me whether I could start the following Monday.~What did the manager ask?~if the speaker could start on Monday|if the speaker wanted a break|about the salary","Unless you book in advance, you won’t get a table on Friday night.~What should you do to get a table?~book in advance|arrive late|go on Saturday","My flat is much smaller than my parents’ house, but it’s closer to my work.~What is good about the flat?~it is closer to work|it is bigger|it is cheaper","She told me she’d been working there since January.~How long had she worked there?~since January|since June|for ten years","I would have called you earlier, but my battery died.~Why didn’t the speaker call earlier?~the battery died|they forgot the number|they were asleep","The tickets, which cost twenty-five euros each, sold out in less than an hour.~How much was each ticket?~25 euros|15 euros|20 euros"],
+g:["Scientists have recently discovered that [[sleeping]] for eight hours can improve your [[memory]]. They studied a group of [[students]] for three months. The students who slept well got much better [[results]] in their [[exams]].","The new [[museum]] will open next [[spring]] in the old [[factory]]. It will have a [[café]], a gift shop and a large [[garden]] for visitors."],
+t:[["Last year I decided to change my life completely. I quit my office job and opened a small bakery in my village. At first, I worked fourteen hours a day and earned almost nothing. But people started to talk about my bread, and soon there was a queue outside every morning. Now I employ three people. It was the hardest decision I’ve ever made, but I have no regrets.","What did the speaker do last year?~quit a job and opened a bakery|moved abroad|retired|studied baking","How hard did the speaker work at first?~fourteen hours a day|four hours a day|eight hours a day|only at weekends","Why did the bakery become successful?~people talked about the bread|a TV show|low prices|a big advertisement","How many people work for the speaker now?~three|thirty|none|thirteen","How does the speaker feel?~no regrets|regretful|worried|bored"],
+["Attention, passengers on the eighteen forty train to Edinburgh. Due to a signal failure near York, this train will be delayed by approximately forty minutes. We apologise for the inconvenience. Passengers who wish to continue their journey by bus can collect a free ticket from the information desk. Refreshments are available at the café on platform two.","Where is the train going?~Edinburgh|York|London|Glasgow","Why is the train delayed?~a signal failure|bad weather|a strike|an accident","How long is the delay?~about forty minutes|four hours|ten minutes|one day","What can passengers get at the desk?~a free bus ticket|a cash refund|a free meal|a taxi","Where is the café?~on platform two|on platform one|at the entrance|upstairs"]]},
+B2:{s:["Had I known about the delay, I would have taken a different route.~What does the speaker say?~they didn’t know about the delay|they knew about the delay|they enjoyed the route|they cancelled the trip","The report, which was published yesterday, has been widely criticised for ignoring the effects on small businesses.~What is the criticism?~it ignores small businesses|it is too long|it was published late|it is wrong about prices","She’s not exactly thrilled about moving abroad, but she realises it’s a great opportunity.~How does she feel?~not very excited|extremely happy|angry|terrified","Not only did they lose the match, they also had two players injured.~What happened to the team?~they lost and had injuries|they won|they drew|they were disqualified","I’m afraid the manager is tied up in a meeting. Would you like to leave a message?~What does the speaker offer?~to take a message|to call back|to arrange a meeting|to wait","Prices are expected to rise sharply over the coming months owing to supply shortages.~Why will prices rise?~supply shortages|higher wages|new taxes|bad weather","He was supposed to be here by now; he must have got stuck in traffic.~What does the speaker think?~he is probably in traffic|he forgot|he cancelled|he is ill","Contrary to what most people believe, the experiment was a complete success.~What did people believe?~it was not successful|it was dangerous|it was expensive|it was short","The proposal was turned down, mainly because it was far too expensive.~Why was it rejected?~it was too expensive|it was too complicated|it was too late|it was too risky","I’d rather you didn’t mention it to anyone until the announcement is official.~What does the speaker want?~to keep it secret|to make an announcement|a promotion|an apology"],
+g:["The [[economy]] has grown more slowly than [[experts]] predicted. Unemployment has fallen, but [[wages]] remain low. Many [[families]] say they are struggling to pay their [[bills]].","Climate change is one of the greatest [[challenges]] of our time. Governments must reduce [[emissions]] and invest in [[renewable]] energy. Otherwise, [[sea]] levels will continue to [[rise]]."],
+t:[["When I first visited Tokyo, I was overwhelmed by the crowds, the noise and the sheer size of the place. Yet within a week I had come to appreciate the extraordinary politeness of the people and the efficiency of the trains, which run to the second. What struck me most, however, was the silence on the metro: hundreds of people, and not a single phone call. I returned home determined to learn Japanese, although I’m still at the very beginning.","What was the writer’s first reaction to Tokyo?~overwhelmed|delighted|bored|frightened","What did the writer appreciate?~politeness and efficient trains|cheap food|the weather|the nightlife","What struck the writer most?~the silence on the metro|the crowds|the prices|the architecture","What did the writer decide after returning?~to learn Japanese|to move to Tokyo|never to return|to write a book","How good is the writer’s Japanese?~just a beginner|fluent|intermediate|excellent"],
+["The mayor has announced a controversial plan to ban cars from the city centre by twenty thirty. Supporters claim it will cut pollution and make streets safer, while critics fear that shops will lose customers and elderly residents will struggle to get around. The council says it will expand the tram network and provide free shuttle buses before the ban begins. A public consultation will run until the end of March, after which the final decision will be made.","What is the plan?~ban cars from the centre by 2030|build more roads|close the shops|raise bus prices","What do supporters say?~less pollution and safer streets|more tourists|cheaper housing|faster cars","What worries critics?~shops and elderly residents|the tram|the cost of buses|noise","What will the council provide before the ban?~trams and free shuttles|free parking|new roads|car subsidies","When will the final decision be made?~after the consultation in March|immediately|in 2030|next week"]]}
+};
+const SD={
+A1:{r:["My name is Tina and I am twelve.","I like pizza and ice cream.","She has a small white cat.","We go to school by bus.","The park is near my house.","He plays football on Saturday.","Where do you live?","It is sunny and warm today.","My brother is tall and funny.","I get up at seven o’clock."],
+q:["What is your name?~3~(my name is|i am|i'm)~My name is Tina.","How old are you?~3~(i am|i'm|years old)~I am twelve years old.","Where do you live?~3~(i live|live in|in )~I live in Skopje.","What do you like to eat?~3~(i like|i eat|i love)~I like pasta and fruit.","What do you do after school?~3~(i play|i watch|i do|i go|i read|i eat|i have|i help)~I play with my friends."]},
+A2:{r:["Yesterday I went to the cinema with my friends.","She has lived in this city for five years.","If it rains tomorrow, we will stay at home.","Could you tell me where the station is, please?","My sister is taller than me, but I am older.","I was watching television when the phone rang.","We are going to travel to Spain next summer.","You should drink more water and sleep more.","How much does this jacket cost?","I have never been to London, but I would like to go."],
+q:["What did you do last weekend?~4~(i went|i visited|i played|i watched|i stayed|i met|i was|i had|i did)~I went to the park and I met my friends.","What are you going to do next summer?~4~(going to|i will|i'll|i want)~I am going to visit the sea.","Describe your best friend.~5~( is | has | likes |he |she )~She is tall and she likes music.","What do you usually have for breakfast?~4~(i usually|i have|i eat|i drink)~I usually have bread and milk.","Have you ever been abroad? Where?~3~(i have|i've|never|yes|no)~Yes, I have. I have been to Greece."]},
+B1:{r:["If I had more free time, I would learn to play the piano.","By the time we arrived, the concert had already finished.","The book that I borrowed from the library was fascinating.","She asked me whether I had finished my homework.","I have been working here for almost three years.","Despite the rain, we enjoyed the trip enormously.","The new bridge was built to reduce traffic in the city.","He must be exhausted after such a long journey.","I’m looking forward to meeting your family next month.","Unless you hurry, you will miss the last bus."],
+q:["Tell me about your job or your studies.~6~(i work|i study|i am|i'm|my job|my studies)~I study languages at university and I enjoy it.","What would you do if you won the lottery?~6~(would|i'd)~I would buy a house and travel the world.","Describe a memorable trip you have taken.~7~(i went|we went|i visited|was|were|had)~Last summer we went to the sea and it was wonderful.","What are the advantages of living in a big city?~7~(because|advantage|can|there are|you can)~You can find more jobs and there are many things to do.","How has technology changed your life?~7~(has|have|changed|can|easier)~Technology has made my life easier because I can study online."]},
+B2:{r:["Had I known about the delay, I would have taken another route.","Not only did he forget the meeting, but he also lost the documents.","The proposal was rejected, mainly because it was far too expensive.","Governments should invest more in renewable energy, otherwise the damage will be irreversible.","She is said to be one of the most influential scientists of her generation.","I would rather you didn’t mention this to anyone.","Despite having studied for weeks, he failed to reach the required standard.","The more you practise, the more confident you become.","It’s high time the authorities took serious action.","Although prices have risen sharply, demand remains remarkably strong."],
+q:["Do you think social media does more good than harm? Why?~10~(because|think|believe|opinion|in my view)~I think it does more good than harm because it connects people.","Describe a decision you regret and what you learned.~10~(regret|should have|wish|learned|learnt|if i had)~I regret quitting my hobby, and I learned that I should have been more patient.","How can cities reduce pollution?~8~(should|could|can|by|reduce)~Cities should improve public transport and reduce traffic.","What makes a good leader, in your opinion?~8~(good leader|should|must|i think|in my opinion|because)~In my opinion a good leader should listen to people.","How important is it to learn foreign languages?~8~(important|because|useful|can|opportunit)~It is very important because it creates many opportunities."]}
+};
+const tname=t=>t<10?"Test "+(t+1):t==10?"🎧 Listening test":"🎤 Speaking test";
+function buildSpecial(l,t){const out=[];
+ if(t==10){const d=LD[l];
+  d.s.forEach((x,i)=>{const a=x.split("~"),op=a[2].split("|"),sh=shuf(op);out.push(["m",LH1,a[1],sh,sh.indexOf(op[0]),null,a[0],l+"-S"+String(i+1).padStart(2,"0"),true])});
+  d.g.forEach((x,i)=>out.push(["c",LH2,x,null,gaps(x),null,x.replace(/\[\[(.+?)\]\]/g,(m,a)=>a.split("|")[0]),l+"-G"+(i+1),true]));
+  d.t.forEach((tx,i)=>tx.slice(1).forEach((x,k,arr)=>{const a=x.split("~"),op=a[1].split("|"),sh=shuf(op);out.push(["m",LH3,a[0],sh,sh.indexOf(op[0]),null,tx[0],l+"-T"+(i+1),k==arr.length-1])}))}
+ else{const d=SD[l];d.r.forEach(s=>out.push(["s",SH1,s,null,{k:"r"}]));d.q.forEach(x=>{const a=x.split("~");out.push(["s",SH2,a[0],null,{k:"q",min:+a[1],kw:a[2],ex:a[3]}])})}
+ return out}
+/* ---------- voices and audio ---------- */
+let rec=null,curAudio=null,VOICES=[];
+const BADVOICE=/espeak|compact|novelty|eloquence|zarvox|whisper|bad news|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|pipe|trinoids|albert|junior|kathy|ralph|fred|superstar/i;
+function vscore(v){const n=v.name;let s=0;if(/natural|neural|online/i.test(n))s+=20;if(/premium|enhanced|siri/i.test(n))s+=15;if(/google/i.test(n))s+=10;if(/aria|jenny|guy|libby|sonia|ryan|samantha|daniel|karen|serena|moira|alex/i.test(n))s+=5;if(/en[-_](GB|US)/i.test(v.lang))s+=3;if(BADVOICE.test(n))s-=50;if(v.localService===false)s+=2;return s}
+function loadVoices(){try{VOICES=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^en/i.test(v.lang)).sort((a,b)=>vscore(b)-vscore(a))}catch(e){VOICES=[]}}
+function pickVoice(){loadVoices();const saved=st.get("tte:voice");return VOICES.find(v=>v.name==saved)||VOICES[0]||null}
+let TCANCEL=0,UTT=[];
+function speak(text,rate){const s=window.speechSynthesis;if(!s||typeof SpeechSynthesisUtterance=="undefined")return false;
+  const go=()=>{try{const v=pickVoice();UTT=[];(text.replace(/\s*—\s*/g," ").match(/[^.?!;:]+[.?!;:]*/g)||[text]).forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());if(v){u.voice=v;u.lang=v.lang}else u.lang="en-GB";u.rate=rate;u.pitch=1;UTT.push(u);s.speak(u)});if(s.paused)s.resume()}catch(e){}};
+  try{const wait=Math.max(0,150-(Date.now()-TCANCEL));wait?setTimeout(go,wait):go();return true}catch(e){return false}}
+const AUDIOOK={};
+function probeAudio(id){if(!id||id in AUDIOOK||typeof Audio=="undefined")return;AUDIOOK[id]=false;try{const a=new Audio();a.preload="auto";a.oncanplay=()=>{AUDIOOK[id]=true};a.onerror=()=>{AUDIOOK[id]=false};a.src="audio/"+id+".mp3"}catch(e){}}
+function playItem(q,slow){
+  cleanup();const rate=(LR[lv]||1)*(slow?.8:1);let fell=false;
+  const fb=()=>{if(!fell){fell=true;if(!speak(q[6],rate)){const n=$("vinfo");if(n)n.textContent="Your browser can’t read aloud. Try Chrome, Edge or Safari."}}};
+  if(q[7]&&AUDIOOK[q[7]]===true&&typeof Audio!="undefined"){try{const a=new Audio("audio/"+q[7]+".mp3");a.playbackRate=slow?.85:1;curAudio=a;a.onerror=fb;const p=a.play();if(p&&p.catch)p.catch(fb)}catch(e){fb()}}else fb();
+}
+function cleanup(){if(REC2){const c=REC2;REC2=null;c.mr.onstop=null;clearTimeout(c.timer);try{c.mr.stop()}catch(e){}try{c.stream.getTracks().forEach(t=>t.stop())}catch(e){}}if(rec){detachRec(rec);rec=null;SRctx=null}try{if(window.speechSynthesis){speechSynthesis.cancel();TCANCEL=Date.now()}}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}}
+function audioBar(q){return'<div class="aud"><button id="pl">▶ Listen</button><button id="pls" class="ghost2">🐢 Slowly</button></div><p class="note" id="vinfo"></p><details class="vs"><summary>Voice settings</summary><select id="vsel"></select><p class="note">Tip: choose a voice with “Natural”, “Neural”, “Online” or “Google” in its name for the most human sound.</p></details>'}
+function bindAudio(q){
+  const fill=()=>{loadVoices();const sel=$("vsel");if(!sel)return;const cur=pickVoice();sel.innerHTML=VOICES.slice(0,15).map(v=>'<option value="'+esc(v.name)+'"'+(cur&&v.name==cur.name?' selected':'')+'>'+esc(v.name)+' ('+esc(v.lang)+')</option>').join("")||'<option>Default voice</option>';const n=$("vinfo");if(n)n.textContent=cur?"Voice: "+cur.name:""};
+  probeAudio(q[7]);fill();try{if(window.speechSynthesis)speechSynthesis.onvoiceschanged=fill}catch(e){}
+  $("pl").onclick=()=>playItem(q,false);$("pls").onclick=()=>playItem(q,true);
+  if($("vsel"))$("vsel").onchange=()=>{st.set("tte:voice",$("vsel").value);fill();playItem(q,false)};
+}
+/* ---------- speaking ---------- */
+const NUMW=sp("zero;one;two;three;four;five;six;seven;eight;nine;ten;eleven;twelve;thirteen;fourteen;fifteen;sixteen;seventeen;eighteen;nineteen;twenty");
+const words=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean).map(w=>/^\d+$/.test(w)&&+w<=20?NUMW[+w]:w);
+function flags(T,H){const n=T.length,m=H.length,d=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let a=1;a<=n;a++)for(let b=1;b<=m;b++)d[a][b]=T[a-1]===H[b-1]||T[a-1]===""?d[a-1][b-1]+1:Math.max(d[a-1][b],d[a][b-1]);
+  const f=new Array(n).fill(false);let a=n,b=m;while(a>0&&b>0){if((T[a-1]===H[b-1]||T[a-1]==="")&&d[a][b]==d[a-1][b-1]+1){f[a-1]=true;a--;b--}else if(d[a-1][b]>=d[a][b-1])a--;else b--}return f}
+function speakHtml(q){return'<div class="aud"><button id="hear" class="ghost2">🔊 Hear it</button><button id="mic">🎤 Speak</button></div><textarea id="sp" rows="2" placeholder="Tap 🎤 and speak. Your words appear here. Microphone not working? Type instead."></textarea><p class="note" id="mst"></p>'}
+function bindSpeak(q){
+  $("hear").onclick=()=>{cleanup();if(!speak(q[2],(LR[lv]||1)*.95)){const b=$("sp");b.placeholder="Your browser can’t read aloud."}};
+  if(rec){detachRec(rec);rec=null;SRctx=null}
+  $("mic").onclick=()=>(IOSDEV&&window.MediaRecorder&&navigator.mediaDevices?startRecCloud(q):startRec(q));
+}
+let SRctx=null,STARTING=false;
+function detachRec(r){if(!r)return;r.onstart=r.onaudiostart=r.onspeechstart=r.onresult=r.onerror=r.onend=null;try{r.abort()}catch(e){}}
+function micReset(){const bb=$("mic");if(bb){bb.textContent="🎤 Speak";bb.classList.remove("rec");bb.disabled=false}}
+function micSay(t){const n=$("mst");if(n)n.textContent=t}
+const SRERR={"not-allowed":"Microphone is blocked. In Safari: Safari menu → Settings → Websites → Microphone → allow this site (on iPhone: aA button → Website Settings → Microphone). Then try again, or type your answer.","service-not-allowed":"Speech recognition is switched off. Turn on Dictation (Mac: System Settings → Keyboard → Dictation; iPhone: Settings → General → Keyboard → Enable Dictation). Or type your answer.","no-speech":"I couldn’t hear anything. Check your microphone and try again, or type your answer.","audio-capture":"No microphone found (or another app is using it). Check it, or type your answer.","network":"Speech recognition needs an internet connection. Try again, or type your answer.","aborted":""};
+function startRec(q){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=$("mic"),box=$("sp");
+  if(!SR){micSay("Your browser can’t listen. Please use Safari, Chrome or Edge, or type your answer.");box.focus();return}
+  const cur=SRctx;
+  if(cur&&cur.started&&cur.q===q){const r=cur.r;try{r.stop()}catch(e){}
+    setTimeout(()=>{if(SRctx===cur){detachRec(r);SRctx=null;rec=null;micReset();micSay("Stopped.")}},1500);return}
+  if(cur){detachRec(cur.r);clearTimeout(cur.wd);SRctx=null;rec=null}
+  try{if(window.speechSynthesis){speechSynthesis.cancel();TCANCEL=Date.now()}}catch(e){}
+  const best=res=>{const alts=[...res].map(a=>a.transcript);let bst=alts[0]||"";
+    if(q[4].k=="r"){let m=-1;alts.forEach(a=>{const c=flags(words(q[2]),words(a)).filter(Boolean).length;if(c>m){m=c;bst=a}})}
+    return bst};
+  const attempt=n=>{
+    /* a brand-new recognizer for every attempt: Safari often ignores a reused one */
+    const r=new SR();r.lang="en-US";r.continuous=false;r.interimResults=true;r.maxAlternatives=3;
+    const c={q,r,n,got:false,err:false,started:false,tr:[]};SRctx=c;rec=r;
+    const live=()=>SRctx===c;
+    const fail=m=>{detachRec(r);clearTimeout(c.wd);clearTimeout(c.sw);if(live()){SRctx=null;rec=null}micReset();micSay(m)};
+    b.textContent="⏹ Stop";b.classList.add("rec");micSay("Listening… speak now.");
+    r.onstart=()=>{c.tr.push("start")};
+    r.onaudiostart=()=>{c.started=true;c.tr.push("audio");clearTimeout(c.wd);
+      /* stall guard: mic open but nothing heard for 8s -> rebuild the recognizer */
+      c.sw=setTimeout(()=>{if(!live()||c.got||c.heard)return;detachRec(r);SRctx=null;rec=null;
+        if(n<2){micSay("Restarting the microphone…");setTimeout(()=>attempt(n+1),500)}
+        else{micReset();micSay("The microphone is stuck. Press 🔊 Hear it once, then 🎤 again, or reload the page, or type your answer.  ["+c.tr.join(" › ")+"]")}},8000)};
+    r.onspeechstart=()=>{c.heard=true;clearTimeout(c.sw);c.tr.push("speech");if(live())micSay("I can hear you…")};
+    r.onresult=e=>{if(!live())return;c.started=true;c.got=true;c.tr.push("result");const bx=$("sp");if(!bx)return;let t="";
+      for(let k=0;k<e.results.length;k++){const res=e.results[k];t+=(res.isFinal?best(res):res[0].transcript)+" "}
+      bx.value=t.trim();micSay(e.results[e.results.length-1].isFinal?"Done. Check the text, then press Submit.":"I can hear you…")};
+    r.onerror=e=>{c.tr.push("error:"+e.error);if(!live())return;c.err=true;c.started=true;micSay(e.error in SRERR?SRERR[e.error]:"Speech recognition error ("+e.error+"). Try again, or type your answer.")};
+    r.onend=()=>{c.tr.push("end");clearTimeout(c.wd);clearTimeout(c.sw);if(!live())return;SRctx=null;rec=null;micReset();
+      if(!c.got&&!c.err)micSay("I didn’t catch anything. Press 🎤 and try again, or type your answer.  ["+c.tr.join(" › ")+"]")};
+    /* watchdog: if the microphone never starts, rebuild the recognizer and retry once */
+    c.wd=setTimeout(()=>{if(!live()||c.started)return;detachRec(r);SRctx=null;rec=null;
+      if(n<2)setTimeout(()=>attempt(n+1),500);else{micReset();micSay("The microphone didn’t start. Reload the page and try again, or type your answer.  ["+c.tr.join(" › ")+"]")}},3000);
+    try{r.start()}catch(e){clearTimeout(c.wd);detachRec(r);if(live()){SRctx=null;rec=null}
+      if(n<2)setTimeout(()=>attempt(n+1),500);else{micReset();micSay("Couldn’t start the microphone. Reload the page and try again, or type your answer.")}}
+  };
+  if(STARTING)return;STARTING=true;b.textContent="⏹ Stop";micSay("Starting microphone…");
+  setTimeout(()=>{STARTING=false;if(!document.body.contains(b))return;attempt(0)},400);
+}
+
+/* iPhone/iPad: Apple's in-page speech recognition is unreliable, so record the voice and transcribe it on the server (/transcribe) */
+const IOSDEV=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let REC2=null;
+async function startRecCloud(q){
+  const b=$("mic"),box=$("sp");
+  if(REC2){try{REC2.mr.stop()}catch(e){}return}
+  try{if(window.speechSynthesis){speechSynthesis.cancel();TCANCEL=Date.now()}}catch(e){}
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+  catch(e){micSay(SRERR["not-allowed"]);return}
+  if(!document.body.contains(box)){stream.getTracks().forEach(t=>t.stop());return}
+  const mt=MediaRecorder.isTypeSupported("audio/mp4")?"audio/mp4":(MediaRecorder.isTypeSupported("audio/webm")?"audio/webm":"");
+  let mr;try{mr=mt?new MediaRecorder(stream,{mimeType:mt}):new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());micSay("Recording isn’t supported here. Type your answer.");return}
+  const c={mr,stream,chunks:[],timer:null};REC2=c;
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)c.chunks.push(e.data)};
+  mr.onstop=async()=>{
+    clearTimeout(c.timer);try{stream.getTracks().forEach(t=>t.stop())}catch(e){}
+    if(REC2===c)REC2=null;
+    if(!document.body.contains(box))return;
+    const bb=$("mic");if(bb){bb.textContent="🎤 Speak";bb.classList.remove("rec");bb.disabled=true}
+    micSay("Processing your voice…");
+    const type=mr.mimeType||mt||"audio/mp4",blob=new Blob(c.chunks,{type});
+    try{
+      if(blob.size<1500){micReset();micSay("I didn’t catch anything. Press 🎤, speak, then press ⏹ Stop. Or type your answer.");return}
+      const r=await fetch("/transcribe",{method:"POST",headers:{"content-type":type,"x-csrf":"1"},body:blob});
+      const j=await r.json();
+      if(!document.body.contains(box))return;
+      if(j&&typeof j.text==="string"&&j.text.trim()){box.value=j.text.trim();micSay("Done. Check the text, then press Submit.")}
+      else micSay(j&&j.error?"Couldn’t transcribe ("+j.error+"). Try again, or type your answer.":"I didn’t catch anything. Press 🎤 and try again, or type your answer.");
+    }catch(e){micSay("Couldn’t reach the server. Try again, or type your answer.")}
+    micReset();
+  };
+  try{mr.start()}catch(e){stream.getTracks().forEach(t=>t.stop());REC2=null;micSay("Couldn’t start recording. Type your answer.");return}
+  b.textContent="⏹ Stop";b.classList.add("rec");micSay("Recording… speak, then press ⏹ Stop.");
+  c.timer=setTimeout(()=>{try{mr.stop()}catch(e){}},20000);
+}
+function submitSpeak(q){
+  const box=$("sp"),txt=box.value.trim();
+  if(!txt){$("fb").innerHTML='<div class="fb bad">Say or type your answer first.</div>';return}
+  cleanup();const sp2=q[4];let pts=0,html="";
+  if(sp2.k=="r"){
+    const toks=q[2].split(/\s+/),T=toks.map(t=>words(t).join(" ")),f=flags(T,words(txt)),ratio=f.filter(Boolean).length/T.length;
+    pts=ratio>=.9?2:ratio>=.6?1:0;
+    html='<div class="fb '+(pts==2?'ok':pts?'part':'bad')+'"><b>'+pts+' / 2</b> · '+(pts==2?'Bravo Tijanche 💪🎉🥳':'Green words were heard, red words were missing.')+'</div><p class="read">'+toks.map((t,k)=>'<span class="'+(f[k]?'w-ok':'w-bad')+'">'+esc(t)+'</span>').join(" ")+'</p><p class="note">I heard: “'+esc(txt)+'”</p>';
+  }else{
+    const n=words(txt).length,o1=n>=sp2.min,o2=new RegExp(sp2.kw,"i").test(" "+txt.toLowerCase().replace(/[’‘]/g,"'")+" ");
+    pts=(o1?1:0)+(o2?1:0);
+    html='<div class="fb '+(pts==2?'ok':pts?'part':'bad')+'"><b>'+pts+' / 2</b> · '+(pts==2?'Bravo Tijanche 💪🎉🥳':'Check the points below.')+'</div><p class="read">'+(o1?'✓':'✗')+' A full sentence (at least '+sp2.min+' words)<br>'+(o2?'✓':'✗')+' Used the expected structure</p><p class="note">Your answer: “'+esc(txt)+'”<br>Example: '+esc(sp2.ex)+'</p>';
+  }
+  score+=pts;addT(q[1],pts,2);if(pts<2)mist.push({q:q[2],given:txt,right:sp2.k=="r"?q[2]:sp2.ex,topic:q[1]});
+  done=true;box.disabled=true;$("sc").textContent="Score: "+score+" / "+tot;$("fb").innerHTML=html;
+  $("go").textContent=i==Q.length-1?"See my result":"Next question";
+}
+function submit(){
+  const q=Q[i];if(q[0]=="s")return submitSpeak(q);
+  submit0();
+  if(done&&q[6]&&q[8]&&q[0]!="c")$("fb").innerHTML+='<p class="note">Transcript: '+esc(q[6])+'</p>';
+  if(done&&q[6]&&q[8]&&q[0]=="c")$("fb").innerHTML+='<p class="note">Transcript: '+esc(q[6])+'</p>';
+}
+
+boot();
+</script>
+</body>
+</html>

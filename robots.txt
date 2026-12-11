@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api
+Disallow: /transcribe
+Disallow: /profile
+Disallow: /history
+
+Sitemap: https://gradeenglish.com/sitemap.xml
